@@ -1,0 +1,5 @@
+anthropic>=2.10
+httpx
+matplotlib
+pytest
+# B2 also needs torch + transformers: preinstalled on Colab (verified: torch 2.14.1, transformers 5.22.1)

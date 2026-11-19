@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import pypdf; print\\(pypdf.__version__\\)\")",
+      "Bash(nvidia-smi)",
+      "Bash(sysctl -n machdep.cpu.brand_string hw.memsize)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(uv run *)",
+      "Bash(python3 -m py_compile demo/app.py)",
+      "Bash(cd /Users/arjunbajpai/Acads/2-1/cv/projects/ && ls -la && find . -maxdepth 3 -not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/__pycache__/*' -not -path '*/.venv/*' | head -80)",
+      "Read(//Users/arjunbajpai/Acads/2-1/cv/projects/**)",
+      "mcp__colab__open_colab_browser_connection",
+      "mcp__colab__get_cells",
+      "Bash(shasum -a 256 rc/*.py tests/*.py)",
+      "mcp__colab__update_cell",
+      "mcp__colab__add_code_cell",
+      "mcp__colab__run_code_cell",
+      "mcp__claude_ai_Claude_Docs__batch",
+      "mcp__claude_ai_Claude_Docs__guide"
+    ]
+  }
+}
