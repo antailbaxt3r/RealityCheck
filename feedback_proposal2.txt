@@ -1,0 +1,11 @@
+While you have narrowed down your focus as per feedback given last time, the proposal mainly describes the functionality of each component without explaining the technical details behind them. Simply breaking the task into multiple LLM calls would not be enough. 
+
+Apart from this, the following details are very vague and need to be made more clear
+
+1) How exactly will you implement source reliability weighting that is proposed? How exactly are the tiers influencing the final verdict? For example a very reliable scientific paper might still be irrelevant to a claim because it is about a different product
+
+2) You are proposing to break a claim into sub-claims and extract attributes but what happens when the claim is more complicated with multiple entities, metrics, comparisons etc. Will you use an LLM to extract these attributes? How will you evaluate whether the extraction is correct? What happens when the decomposition itself is wrong?
+
+3) Also the proposal mostly describes happy path scenarios. What about edge cases like if different sources contradict?
+
+Planned experiments and evaluation plan seem to be fine but a lot more technical detail needs to be thought about and included in next milestone
