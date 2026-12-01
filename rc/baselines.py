@@ -27,6 +27,7 @@ LABEL_DEFS = """Labels:
 - Refuted: the evidence directly contradicts the claim as stated.
 - Conflicting: reliable evidence that applies to the claim points both ways, and neither side clearly supersedes the other.
 - NEE (Not Enough Evidence): evidence is missing, off-target (different product version, test condition, quantity or period), or comes only from unreliable or interested sources (manufacturer, forum, social media).
+Evidence can refute without restating the claim (the correct figure for the same thing, a reliable statement that the effect does not exist). A source saying a figure cannot be confirmed, or that something is still being studied, is not a refutation: without contrary evidence, that is NEE.
 confidence: your probability (0 to 1) that the label is correct."""
 
 B0_SYSTEM = f"""You assess factual claims about science and consumer technology.

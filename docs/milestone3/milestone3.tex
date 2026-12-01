@@ -1,0 +1,287 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*,topsep=1pt}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{7pt plus 2pt}
+\setlength{\floatsep}{5pt plus 2pt}
+\setlength{\intextsep}{5pt plus 2pt}
+
+\definecolor{llmfill}{HTML}{DCE8F7}
+\definecolor{llmedge}{HTML}{2F6DB5}
+\definecolor{codefill}{HTML}{ECECEC}
+\definecolor{codeedge}{HTML}{555555}
+\definecolor{accent}{HTML}{2F6DB5}
+\newcommand{\m}[1]{$#1$}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries RealityCheck: Judging Whether Evidence Supports a Claim}\\[3pt]
+Milestone 3: Progress Report\\[1pt]
+Team: Jane Sanjana Prasanna \textbar{} Akshat Agrawal \textbar{} Arjun Bajpai
+\end{center}
+
+\section{Task and Research Question}
+
+RealityCheck reads a claim and a fixed set of evidence passages and decides whether the evidence \emph{supports} the claim, \emph{refutes} it, \emph{conflicts} on it, or is \emph{not enough} to decide (NEE), and it should say NEE rather than guess when the evidence does not settle the claim. We ask whether \emph{structured} verification (splitting the claim into parts, checking whether each passage really applies, and weighting sources by reliability) beats a single LLM prompt over the same evidence. We compare five systems: \textbf{B0} sees only the claim, \textbf{B1} sees all passages in one prompt, \textbf{B2} uses an off-the-shelf natural language inference (NLI) model with fixed rules, \textbf{S1} is our structured verifier, and \textbf{S2} adds source reliability, conflict rules and abstention. Our targets: S2 beats B1 by 0.10 macro-F1, reaches an NEE recall of 0.70, and gives a false verdict on fewer than 20\% of NEE claims. Longer term, this verifier will be the backend of a web application where a user types a claim and gets back a verdict, the sources behind it and a short explanation. This report studies the verification step on its own, with the evidence held fixed.
+
+\section{System Implemented So Far}
+
+The full pipeline runs end to end on Google Colab. It is a small Python package with 52 unit tests, and it caches every model call, so any experiment can be rerun at no cost.
+
+\textbf{Data.} We use AVeriTeC~\cite{averitec}, a fact-checking dataset whose evidence was written by fact-checkers as question and answer pairs. Of its 3,568 claims, 695 matched science or technology keywords and had at least two answered questions, and an LLM topic filter kept 341 of them. We sampled 70 evaluation claims (20 Supported, 20 Refuted, 15 Conflicting, 15 NEE) and 30 development claims for tuning. Each claim comes with 3 to 5 passages. For now the gold labels are AVeriTeC's; our own annotation has not started.
+
+\textbf{How S1 and S2 work} (Figure~\ref{fig:pipeline}). The LLM only reads and extracts. Short pieces of code make every decision we can write down as a rule.
+\begin{enumerate}
+\item \textbf{Decompose (LLM)} the claim into sub-claims with typed fields: entity, comparator, metric, quantity, condition and time.
+\item \textbf{Check the split (NLI).} A DeBERTa model~\cite{deberta} confirms that each sub-claim follows from the claim and that together they cover it. Otherwise we use the whole claim.
+\item \textbf{Read each passage (LLM):} what it measured, whether it applies (same product, test condition and period), its stance, and a confidence.
+\item \textbf{Rule checks (code).} A number checker compares phrases like ``twice'', ``40\% longer'' and ``up to 2x''. A list of about 70 websites sets a source tier from 1 (labs, journals, agencies) to 4 (forums), and a company writing about its own product is always tier 3.
+\item \textbf{Combine (code).} Each applicable passage weighs its confidence times its tier weight (1.0, 0.8, 0.4 or 0.2). The weights on one side add up like independent votes, $1-\prod_i(1-w_i)$, and each website counts once. A side counts when it reaches $\theta=0.5$ and has a tier 1 or 2 source. Strong evidence on both sides gives Conflicting unless one side is a year newer, and a lead smaller than $\tau=0.3$ gives NEE.
+\end{enumerate}
+S1 makes the same LLM calls but skips the tiers, the recency rule and the margin.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={rectangle, rounded corners=2pt, draw, align=center, font=\footnotesize, text width=2.05cm, minimum height=1.25cm, inner sep=3pt, line width=0.7pt},
+  llm/.style={box, fill=llmfill, draw=llmedge},
+  code/.style={box, fill=codefill, draw=codeedge},
+  io/.style={box, fill=white, draw=codeedge, dashed},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=black!60},
+  node distance=0.45cm]
+\node[io] (in) {Claim and\\ evidence\\ passages};
+\node[llm, right=of in] (dec) {\textbf{Decompose}\\ typed\\ sub-claims};
+\node[code, right=of dec] (nli) {\textbf{Check split}\\ NLI: faithful\\ and complete?};
+\node[llm, right=of nli] (read) {\textbf{Read passages}\\ measured value,\\ applies?, stance};
+\node[code, right=of read] (rules) {\textbf{Rule checks}\\ numbers,\\ source tier};
+\node[code, right=of rules] (comb) {\textbf{Combine}\\ weights, votes,\\ floor, margin};
+\node[io, right=of comb] (out) {Verdict and\\ cited\\ passages};
+\foreach \a/\b in {in/dec, dec/nli, nli/read, read/rules, rules/comb, comb/out} \draw[arr] (\a) -- (\b);
+\node[below=0.1cm of nli, font=\scriptsize, text width=2.4cm, align=center] {if not, use the whole claim};
+\node[below=0.1cm of rules, font=\scriptsize, text width=2.6cm, align=center] {code can overrule the LLM's reading};
+\end{tikzpicture}}
+\caption{The S1/S2 pipeline. Blue boxes call the LLM; grey boxes are deterministic code. S1 and S2 share every box and differ only in the rules inside \emph{Combine}.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Evaluation.} We report macro-F1 (the average F1 over the four labels), recall per label, the false-verdict rate (the share of NEE claims answered Supported or Refuted), and AURC, which measures how well confidence ranks right answers above wrong ones (lower is better), with 95\% paired bootstrap intervals for differences. Claude Opus 5.5 runs every LLM step; Qwen2.5 7B and 14B on a Colab L4 GPU are the comparison.
+
+\section{Baseline Results}
+
+The single prompt B1 is the strongest baseline (Table~\ref{tab:main}): 0.524 macro-F1, and the best confidence ranking of any system (AURC 0.18). Its weakness is that it is not careful enough: it gives a verdict on 53\% of the claims whose gold label is NEE. B0, which sees no evidence, still reaches 0.443 and labels 73\% of NEE claims Supported or Refuted, so the model clearly remembers many of these COVID-era fact-checks. No Claude baseline handles Conflicting (recall at most 0.13). B2 is free to run but cannot tell an on-topic passage from a decisive one.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l c c c c c c r}
+\toprule
+System & Macro-F1 & vs B1 [95\% CI] & Accuracy & Recall S/R/C/NEE & False verdicts & AURC & Cost \\
+\midrule
+B0 claim only        & 0.443 & \m{-0.081} [\m{-0.201}, \m{0.041}] & 0.53 & 0.85/0.75/0.07/0.27 & 0.73 & 0.31 & \$0.68 \\
+B1 single prompt     & 0.524 & reference                          & 0.61 & 0.90/0.85/0.07/0.47 & 0.53 & \textbf{0.18} & \$0.78 \\
+B2 NLI rules         & 0.454 & \m{-0.069} [\m{-0.215}, \m{0.090}] & 0.50 & 0.55/0.75/0.13/0.47 & 0.47 & 0.38 & \$0.00 \\
+\midrule
+S1 structured        & \textbf{0.530} & \m{+0.006} [\m{-0.146}, \m{0.157}] & 0.57 & 0.75/0.75/0.20/0.47 & 0.53 & 0.60 & \$4.08 \\
+S2 structured + rules & 0.449 & \m{-0.075} [\m{-0.217}, \m{0.062}] & 0.47 & 0.55/0.55/0.13/\textbf{0.60} & \textbf{0.40} & 0.66 & \$4.08 \\
+\bottomrule
+\end{tabular}
+\caption{Results on the 70 evaluation claims (Claude Opus 5.5, AVeriTeC labels). False verdicts: share of the 15 NEE claims answered Supported or Refuted. Lower is better for false verdicts and AURC. Cost: API spend for 70 claims (S1 and S2 share their calls). Bold: best in column.}
+\label{tab:main}
+\end{table}
+
+\section{Current Results}
+
+The structured systems do not beat B1 yet. S1 ties it (0.530 against 0.524). S2 is the most careful system, with the best NEE recall (0.60) and the fewest false verdicts (40\% against 53\%), but it pays for that: 15 of the 40 Supported and Refuted claims end up as NEE, against 5 for B1. Both structured systems rank their answers poorly by confidence (AURC 0.60 and 0.66). They cost \$0.058 per claim, five times as much as B1.
+
+\section{Experiments and Comparisons Completed}
+
+\textbf{Ablations} (Figure~\ref{fig:ablation}). We switched off one S2 component at a time. Removing the reliability tiers is the only change that helps (+0.081). Removing the applicability check hurts the most. Only these two intervals exclude zero. Without decomposition, macro-F1 barely moves, but NEE recall falls from 0.60 to 0.33, so decomposition is what makes S2 careful.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\pgfmathsetmacro{\sc}{7.2/0.30}
+\foreach \t/\lab in {-0.10/$-0.10$, -0.05/$-0.05$, 0/$0$, 0.05/$+0.05$, 0.10/$+0.10$, 0.15/$+0.15$} {
+  \draw[black!12] ({(\t+0.12)*\sc}, 0.3) -- ({(\t+0.12)*\sc}, -3.4);
+  \node[font=\scriptsize, black!60] at ({(\t+0.12)*\sc}, 0.52) {\lab};
+}
+\draw[black!55, line width=0.8pt] ({0.12*\sc}, 0.3) -- ({0.12*\sc}, -3.4);
+\foreach \idx/\name/\dv/\lv/\hv/\sv/\col in {
+  0/{No reliability tiers or floor}/0.081/0.003/0.167/{+0.081}/accent,
+  1/{No conflict rules ($\theta$, recency)}/0.018/-0.041/0.088/{+0.018}/black!35,
+  2/{No number checks}/-0.003/-0.010/0.000/{$-$0.003}/black!35,
+  3/{No abstention margin ($\tau$)}/-0.003/-0.010/0.000/{$-$0.003}/black!35,
+  4/{No NLI check of the split}/-0.012/-0.039/0.000/{$-$0.012}/black!35,
+  5/{No decomposition (whole claim)}/-0.028/-0.102/0.053/{$-$0.028}/black!35,
+  6/{No applicability check}/-0.052/-0.101/-0.012/{$-$0.052}/black!75} {
+  \draw[\col, line width=1.6pt] ({(\lv+0.12)*\sc}, {-\idx*0.52}) -- ({(\hv+0.12)*\sc}, {-\idx*0.52});
+  \fill[\col] ({(\dv+0.12)*\sc}, {-\idx*0.52}) circle (2.6pt);
+  \node[anchor=east, font=\small] at (-0.2, {-\idx*0.52}) {\name};
+  \pgfmathsetmacro{\xl}{(max(\hv,0)+0.12)*\sc+0.15}
+  \node[anchor=west, font=\scriptsize] at (\xl, {-\idx*0.52}) {\sv};
+}
+\node[anchor=east, font=\scriptsize, black!60] at ({0.12*\sc-0.1}, -3.65) {$\leftarrow$ the component helps S2};
+\node[anchor=west, font=\scriptsize, black!60] at ({0.12*\sc+0.1}, -3.65) {S2 is better without it $\rightarrow$};
+\end{tikzpicture}
+\caption{Change in S2 macro-F1 when one component is switched off (dot: estimate; line: 95\% paired bootstrap interval; 70 claims). Only the reliability tiers (blue) and the applicability check (dark) have intervals that exclude zero.}
+\label{fig:ablation}
+\end{figure}
+
+\textbf{Robustness.} Shuffling the passages changed no S2 or B2 labels and 4 B1 labels. That is by design, since S2 reads each passage on its own. Adding three related but useless passages per claim changed 3 S2 labels and 7 B1 labels.
+
+\textbf{Open models} (Table~\ref{tab:robust} in the appendix). The Qwen models beat Claude on B1 (0.677 for 14B and 0.557 for 7B, against 0.524), but mostly because they predict Conflicting more often (Qwen 14B: 11 times, 7 correct; Claude: once), which happens to match how AVeriTeC uses that label. The number checks corrected the small models far more often than Claude, yet S2 falls further behind B1 as the model gets smaller (0.419 and 0.352).
+
+\textbf{Threshold sensitivity.} Lowering $\theta$ from 0.5 to between 0.2 and 0.4 lifts S2 to 0.467 but drops its NEE recall to B1's level (0.47). We report this only as a check; all settings were fixed on the development claims before any evaluation run.
+
+\section{What Worked}
+
+\begin{itemize}
+\item \textbf{Stability.} S2 changed no labels when passages were shuffled and the fewest when distractors were added.
+\item \textbf{The applicability check and decomposition.} The check is the one S2 part that clearly pays off, and decomposition doubles NEE recall.
+\item \textbf{Code catching LLM mistakes.} In a hand-built test, Qwen 7B treated ``40\% longer'' as not comparable to ``twice as long'' and accepted a maker's ``up to 2x'' as support. The number rules fixed both and S2 gave the right verdict.
+\item \textbf{Cheap iteration.} No call failed, the whole draft cost \$17.53 in API use, and ablations were free thanks to the cache.
+\end{itemize}
+
+\section{What Failed}
+
+\begin{itemize}
+\item \textbf{S2 does not beat B1.} It is 0.075 behind, far from the +0.10 target.
+\item \textbf{Reliability tiers hurt on this data.} Removing them improves S2 by 0.081 (interval 0.003 to 0.167).
+\item \textbf{Confidence does not rank answers,} Conflicting is close to unsolved, and the number checks decided only 6\% of judgments because AVeriTeC's science claims contain few numbers.
+\item \textbf{The development set did not predict the evaluation set.} Every system dropped 0.06 to 0.13 between the two; 30 claims are too few to tune on.
+\end{itemize}
+
+\section{Failure Analysis and Likely Causes}
+
+S2 got 37 of the 70 claims wrong, and we read every trace (Table~\ref{tab:errors}). Two causes inside our system explain 15 errors, and a mismatch between AVeriTeC's labels and our literal reading explains 13. The poor confidence ranking has a simple cause too: when no passage applies, S2 returns NEE with confidence $1-\max(S,R)=1.0$, where $S$ and $R$ are the support and refute totals, so these abstentions rank first and are often wrong.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.4cm}}
+\toprule
+Error type & $n$ & Likely cause & Example \\
+\midrule
+Gold Conflicting, predicted NEE or Supported & 13 & AVeriTeC uses ``Conflicting'' mostly for true but misleading claims; we read claims literally. & ``Dexamethasone is life-saving for COVID-19'': a large trial supports it, gold says Conflicting. \\
+Supported or Refuted, predicted NEE: evidence weighed too low & 9 & A lone tier 2 source needs confidence 0.625 to reach $\theta$; 28\% of decisive judgments are weaker. Half the tiers are LLM guesses. S1 gets 8 right. & ``COVID outbreak found in Oregon minks'': the only direct source is an advocacy group, rated tier 3. \\
+Supported or Refuted, predicted NEE: nothing applies & 6 & The fact-checkers' answers decide the claim only when read together; S2 reads one passage at a time. & ``Flu shot is 2.4 times more deadly than COVID-19'': no single passage compares the two. \\
+Gold NEE, predicted Supported or Refuted & 6 & Partial evidence read as decisive, helped by memory (B1 does this 8 times). & The CDC ``cannot confirm'' mask figures, read as a refutation. \\
+Other & 3 & Opposite verdict or a false conflict. & \\
+\bottomrule
+\end{tabularx}
+\caption{The 37 S2 errors on the evaluation claims, grouped by cause.}
+\label{tab:errors}
+\end{table}
+
+\section{Changes Attempted and Their Effects}
+
+All tuning used the 30 development claims, and settings were frozen before the evaluation runs (Table~\ref{tab:changes}; Figure~\ref{fig:iter} in the appendix). The first development run showed two clear S2 problems: background facts became sub-claims that no passage addressed, and indirect but decisive evidence was rejected. We fixed both in the prompts and gave B1 the matching change in the same round, to keep the comparison fair. We did not rerun the old prompts on the evaluation claims, so how much of the gain carried over is unknown.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{6.3cm}}
+\toprule
+Change & Systems & Effect on development macro-F1 \\
+\midrule
+Prompts: background facts are not sub-claims; a passage that gives the correct figure or disproves the claim's basis counts; ``cannot be confirmed'' is neutral & S1, S2 & S1 0.462 to 0.567; S2 0.431 to 0.510, with NEE recall 0.71 to 1.00 and false verdicts 29\% to 0\% \\
+The same evidence rules in the label definitions & B0, B1 & B1 0.601 to 0.654; B0 0.452 to 0.478 \\
+Grid over $\theta$ (0.3 to 0.6) and $\tau$ (0 to 0.4) & S2 & Flat (0.510 to 0.519); $\theta \le 0.4$ raised false verdicts to 14\%, so we kept $\theta=0.5$, $\tau=0.3$ \\
+\bottomrule
+\end{tabularx}
+\caption{Changes we tried on the development claims and what each did.}
+\label{tab:changes}
+\end{table}
+
+\section{Remaining Gaps Relative to Our Success Criteria}
+
+None of the targets is met yet. S2 is 0.075 behind B1 (target: 0.10 ahead), its NEE recall is 0.60 (target 0.70), and it gives a false verdict on 40\% of NEE claims (target below 20\%). The evaluation set has the 70 AVeriTeC claims but none of the 80 constructed ones, and the labels are still AVeriTeC's rather than our own double annotation with Cohen's $\kappa$ of at least 0.6. Results by edge case, the step-level metrics and the bundle-size experiment all wait on passage-level labels. The constructed claims matter most, because the number, version and source checks were built for consumer technology evidence, which AVeriTeC barely contains.
+
+\section{Prioritized Plan for the Final Weeks}
+
+\begin{enumerate}
+\item \textbf{Build the constructed claims} (Jane, by Nov 24): 22 real-source seeds turned into at least 80 controlled variants covering every edge case, including 6 comparisons and 6 multi-part claims.
+\item \textbf{Annotate and freeze} (everyone): a 20-claim pilot with Cohen's $\kappa$ by Nov 24, all 150 claims by Nov 29, frozen by Dec 1. The pilot also settles how to label true but misleading claims.
+\item \textbf{Fix the measured failures} (Akshat, by Dec 1, larger development set, equal round for B1): tiers only break conflicts, NEE gets the judge's own confidence, and one whole-bundle reading runs when no single passage applies.
+\item \textbf{Final experiments} (Arjun, Dec 2 to 5): main comparison, ablations, robustness with bundle sizes 2 to 8, model comparison, and 40 gold decompositions with an oracle run.
+\item \textbf{Web application backend} (Arjun and Akshat, Dec 7 to 12): put S2 behind a small API that takes a typed claim and returns the verdict, its confidence, the cited sources and the reasoning for each part of the claim. Users bring a claim but no evidence, so the backend first gathers passages with web search. S2 takes about 18 seconds and \$0.06 per claim with Claude Opus 5.5, so the API will cache answers and show progress while it works.
+\item \textbf{Analysis, report and slides} (everyone, Dec 7 to 15).
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0pt}
+\bibitem{averitec} M. Schlichtkrull, Z. Guo and A. Vlachos. AVeriTeC: A dataset for real-world claim verification with evidence from the web. \emph{NeurIPS Datasets and Benchmarks}, 2023.
+\bibitem{deberta} M. Laurer et al. DeBERTa-v3-large-mnli-fever-anli-ling-wanli. Hugging Face model card, 2023.
+\end{thebibliography}
+
+\appendix
+\section*{Appendix: Additional Results}
+
+\begin{table}[H]
+\centering\small
+\begin{minipage}[t]{0.37\linewidth}\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l c c c}
+\toprule
+Labels changed (of 70) & B1 & B2 & S2 \\
+\midrule
+Passages shuffled & 4 & 0 & 0 \\
++3 distractors & 7 & 3 & 3 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.6\linewidth}\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l c c c c}
+\toprule
+Model & B1 & S2 & Checks changed & S2 time/claim \\
+\midrule
+Claude Opus 5.5 & 0.524 & 0.449 & 3 of 371 & 18 s \\
+Qwen2.5 14B & 0.677 & 0.419 & 29 of 415 & 64 s \\
+Qwen2.5 7B & 0.557 & 0.352 & 10 of 347 & 31 s \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Left: labels changed by two perturbations. Right: macro-F1 per model, the number of passage judgments overruled by the number checks, and S2 run time per claim.}
+\label{tab:robust}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=7pt, width=0.62\linewidth, height=4.3cm, ymin=0, ymax=0.75,
+  symbolic x coords={B0,B1,B2,S1,S2}, xtick=data, ylabel={Macro-F1},
+  ymajorgrids, grid style={black!10}, enlarge x limits=0.14,
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, axis line style={black!40},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none, /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[fill=black!12, draw=black!35] coordinates {(B0,0.452) (B1,0.601) (B2,0.445) (S1,0.462) (S2,0.431)};
+\addplot[fill=black!35, draw=black!55] coordinates {(B0,0.478) (B1,0.654) (B2,0.445) (S1,0.567) (S2,0.510)};
+\addplot[fill=accent, draw=accent!70!black] coordinates {(B0,0.443) (B1,0.524) (B2,0.454) (S1,0.530) (S2,0.449)};
+\legend{{Development, first prompts},{Development, after round 1},{Evaluation, frozen}}
+\end{axis}
+\end{tikzpicture}
+\caption{Macro-F1 on the 30 development claims before and after the tuning round, and on the 70 evaluation claims with frozen settings. B2 has no prompt, so it did not change. Every system scores lower on the evaluation claims.}
+\label{fig:iter}
+\end{figure}
+
+\end{document}

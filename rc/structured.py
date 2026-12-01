@@ -85,6 +85,7 @@ Rules:
 - Several entities or metrics become one sub-claim per (entity, metric) pair: "X and Y both charge in 30 minutes" -> one sub-claim for X, one for Y.
 - A condition, population or time stated once applies to every part it governs: copy it into each sub-claim.
 - Drop opinion, hype and rhetoric. Do not strengthen, weaken or add qualifiers: every sub-claim must follow from the claim.
+- Background the claim takes for granted (that an event happened, that a product exists) is not a sub-claim unless asserting it is the claim's point: "The plane type that crashed in Ethiopia still flies in the US" has one sub-claim (it still flies in the US).
 - Fields (use "" when the claim does not say):
   entity: the exact product/model/version, drug and dose, organism, population or organisation
   comparator: the other entity in a comparison, else ""
@@ -108,9 +109,10 @@ judgments: exactly one per sub-claim, in order:
     entity (other product, version, dose or population), comparator (does not compare against the same thing), metric,
     condition (other test setting), time (other or outdated period), quantity ONLY for a best case ("up to") versus a typical claim, other; else "none".
     A different number for the same entity, metric and condition is not a mismatch: it is a refutation.
-  applies: true only if mismatch is "none".
+  applies: true only if mismatch is "none". A passage can apply without restating the sub-claim: one that gives the correct figure for the same thing, states that the claimed effect does not exist, or shows the claim's stated basis is false bears directly on it.
   stance: what the passage says about the sub-claim: supports / refutes / neutral. Fill it even when applies is false.
     A passage that quotes the claim in order to reject it refutes it.
+    A passage saying a figure cannot be confirmed, or that something is still being studied, is neutral unless it also gives contrary evidence.
   confidence: probability (0 to 1) that applies and stance are both correct."""
 
 # No pid in here on purpose: the call depends only on (claim, sub-claims, passage), so shuffled or resized

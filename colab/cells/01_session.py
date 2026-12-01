@@ -37,8 +37,12 @@ def sh(cmd):
 
 
 def bg(cmd, log):
-    """Start a long job in the background (log in /content/work/<log>.log); follow it with poll(log). Never re-run a launch cell."""
-    subprocess.Popen(f'cd {RC} && nohup sh -c "{cmd}; echo JOB_DONE" > {WORK}/{log}.log 2>&1 &', shell=True)
+    """Start a long job in the background (log in /content/work/<log>.log); follow it with poll(log). Never re-run a launch cell.
+    The command goes into a script file, so shell variables in it ($s in a for loop) are not expanded too early."""
+    with open(f"{WORK}/{log}.sh", "w") as f:
+        f.write(f"cd {RC}\n{cmd}\necho JOB_DONE\n")
+    open(f"{WORK}/{log}.log", "w").close()  # exists at once, so poll() never races the job's first write
+    subprocess.Popen(f"nohup sh {WORK}/{log}.sh > {WORK}/{log}.log 2>&1 &", shell=True)
 
 
 def save(msg):
