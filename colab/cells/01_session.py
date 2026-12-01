@@ -1,7 +1,7 @@
 # === RealityCheck session: run first on every fresh runtime (secrets, repo, dependencies, tests, helpers) ===
 import datetime, os, subprocess, threading, time
 
-REPO = "github.com/OWNER/realitycheck.git"  # Task 1 Step 4 replaces OWNER with the GitHub account that owns the repo
+REPO = "github.com/antailbaxt3r/RealityCheck.git"
 RC, WORK = "/content/rc", "/content/work"
 os.makedirs(WORK, exist_ok=True)
 

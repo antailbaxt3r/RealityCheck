@@ -1,10 +1,12 @@
 import pytest
 
 from rc import structured
-from rc.structured import S1_RULES, S2_RULES, aggregate, relation
+from rc.structured import S1_RULES, S2_RULES, S2M3_RULES, aggregate, relation
 
-S1 = dict(S1_RULES)
-S2 = dict(S2_RULES, theta=0.5, threshold=0.3)  # pin the values these tests were written for
+# the tests below were written for the Milestone 3 rules; pin them (and the threshold values)
+S1 = dict(S1_RULES, nee_conf=False, bundle_read=False)
+S2 = dict(S2M3_RULES, theta=0.5, threshold=0.3)
+V2 = dict(S2_RULES, theta=0.5, threshold=0.3)
 
 
 def ev(pid, stance, tier, applies=True, on_topic=True, conf=0.9, sc="SC1", date=None, mismatch="none",
@@ -91,6 +93,21 @@ def test_threshold_abstains_on_thin_margins():
     assert aggregate(["SC1"], contested, {**S2, "threshold": 0.4})[0] == "NEE"
 
 
+def test_v2_tiers_break_ties_instead_of_flooring():
+    low = [ev("P1", "supports", 3), ev("P2", "supports", 4), ev("P3", "supports", 4)]  # S = 0.57 from three outlets
+    assert aggregate(["SC1"], low, V2)[0] == "Supported"
+    assert aggregate(["SC1"], low, S2)[0] == "NEE"                          # Milestone 3: no tier 1-2 source
+    split = [ev("P1", "supports", 1), ev("P2", "refutes", 2)]
+    assert aggregate(["SC1"], split, V2)[:3] == ("Supported", pytest.approx(0.9), ["P1"])  # the better tier wins
+    assert aggregate(["SC1"], split, S2)[0] == "Conflicting"
+
+
+def test_v2_nee_confidence_comes_from_the_judge():
+    off = [ev("P1", "supports", 1, applies=False, mismatch="entity", conf=0.6)]
+    assert aggregate(["SC1"], off, V2)[:2] == ("NEE", pytest.approx(0.6))
+    assert aggregate(["SC1"], off, S2)[:2] == ("NEE", 1.0)
+
+
 def fake_llm(calls):
     def fake(model, system, user, schema, effort):
         calls.append(user)
@@ -130,6 +147,25 @@ def test_s1_s2_end_to_end(monkeypatch):
     n = len(calls)
     structured.s2({**VIEW, "passages": VIEW["passages"][::-1]}, CFG)
     assert sorted(calls[n:]) == sorted(calls[:3])                     # passage order never changes a prompt
+
+
+def test_bundle_read_settles_what_no_single_passage_does(monkeypatch):
+    base = fake_llm([])
+
+    def fake(model, system, user, schema, effort):
+        if schema is structured.BUNDLE_SCHEMA:
+            return {"reason": "", "stance": "refutes", "confidence": 0.9, "cited": ["P1", "P9"]}, {}
+        out, u = base(model, system, user, schema, effort)
+        if schema is structured.PASSAGE_SCHEMA:                           # no passage applies on its own
+            out["judgments"][0].update(applies=False, mismatch="entity", stance="neutral")
+        return out, u
+
+    monkeypatch.setattr(structured, "chat_json", fake)
+    monkeypatch.setattr(structured, "nli_probs", lambda pairs: [{"entailment": 0.95}] * len(pairs))
+    out = structured.s2(VIEW, CFG)
+    assert out["label"] == "Refuted" and out["trace"]["bundle_reads"][0]["cited"] == ["P1"]  # unknown P9 dropped
+    assert structured.s2m3(VIEW, CFG)["label"] == "NEE"
+    assert structured.s2(VIEW, {**CFG, "ablate": ["bundle_read"]})["label"] == "NEE"
 
 
 def test_unfaithful_decomposition_falls_back_to_the_whole_claim(monkeypatch):

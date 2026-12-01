@@ -12,7 +12,8 @@ from pathlib import Path
 from rc import baselines, structured
 from rc.data import load_jsonl, public_view, save_jsonl
 
-STRATEGIES = {"B0": baselines.b0, "B1": baselines.b1, "B2": baselines.b2, "S1": structured.s1, "S2": structured.s2}
+STRATEGIES = {"B0": baselines.b0, "B1": baselines.b1, "B2": baselines.b2, "S1": structured.s1, "S2": structured.s2,
+              "S2M3": structured.s2m3}
 
 
 def predict(fn, claim, cfg):
