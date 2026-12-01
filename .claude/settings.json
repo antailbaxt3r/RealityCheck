@@ -17,7 +17,11 @@
       "mcp__colab__add_code_cell",
       "mcp__colab__run_code_cell",
       "mcp__claude_ai_Claude_Docs__batch",
-      "mcp__claude_ai_Claude_Docs__guide"
+      "mcp__claude_ai_Claude_Docs__guide",
+      "mcp__colab__delete_cell",
+      "mcp__claude_ai_Claude_Docs__update",
+      "mcp__claude_ai_Claude_Docs__read",
+      "Bash(shasum -a 256 /Users/arjunbajpai/Acads/2-1/genai/project/docs/milestone3/milestone3.tex)"
     ]
   }
 }

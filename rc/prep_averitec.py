@@ -8,6 +8,7 @@ import json
 import random
 import re
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -102,11 +103,13 @@ def main(argv=None):
     records = [r for r in records if len(r["passages"]) >= 2]
     print(f"{len(records)} keyword-matched claims with >= 2 answered QA passages")
 
+    classify = lambda r: chat_json(a.model, TOPIC_SYSTEM, f"Claim: {r['claim']}", TOPIC_SCHEMA, "low")[0]["topic"]
+    with ThreadPoolExecutor(8) as ex:
+        topics = list(ex.map(classify, records))
     kept = []
-    for r in records:
-        out, _ = chat_json(a.model, TOPIC_SYSTEM, f"Claim: {r['claim']}", TOPIC_SCHEMA, "low")
-        if out["topic"] != "other":
-            r["meta"]["topic"] = out["topic"]
+    for r, topic in zip(records, topics):
+        if topic != "other":
+            r["meta"]["topic"] = topic
             kept.append(r)
     print(f"{len(kept)} classified science/technology")
 
