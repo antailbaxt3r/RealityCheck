@@ -1,7 +1,8 @@
 import csv
+import json
 
 from rc import annotate, prep_averitec, variants
-from rc.data import validate
+from rc.data import load_jsonl, validate
 
 ROW = {"claim": "5G towers spread the coronavirus.", "label": "Refuted", "claim_date": "25-8-2020", "justification": "j",
        "questions": [
@@ -23,6 +24,19 @@ def test_averitec_conversion():
     assert prep_averitec.source_of("https://web.archive.org/web/2021id_/https://www.cdc.gov/a") == (
         "cdc.gov", "https://web.archive.org/web/2021id_/https://www.cdc.gov/a")
     assert prep_averitec.source_of("Metadata") == (None, None)
+
+
+def test_fresh_sample_excludes_claims_already_used(tmp_path, monkeypatch):
+    rows = [{**ROW, "claim": f"5G towers spread the coronavirus, version {i}."} for i in range(4)]
+    (tmp_path / "train.json").write_text(json.dumps(rows[:3]))
+    (tmp_path / "dev.json").write_text(json.dumps(rows[3:]))
+    (tmp_path / "used.jsonl").write_text('{"id": "av-0001"}\n{"id": "av-0003"}\n')
+    monkeypatch.setattr(prep_averitec, "chat_json", lambda *a: ({"reason": "", "topic": "technology"}, {}))
+    out = tmp_path / "fresh.jsonl"
+    prep_averitec.main(["--raw", str(tmp_path), "--out-test", str(out), "--out-dev", str(tmp_path / "dev_out.jsonl"),
+                        "--exclude", str(tmp_path / "used.jsonl"), "--quota", "0,4,0,0", "--no-dev"])
+    assert sorted(c["id"] for c in load_jsonl(out)) == ["av-0000", "av-0002"]  # only the unused ones, quota or not
+    assert not (tmp_path / "dev_out.jsonl").exists()
 
 
 def P(role, stance=None, tier=1, **kw):

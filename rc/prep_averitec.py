@@ -2,6 +2,7 @@
 
 python -m rc.prep_averitec --raw data/raw --out-test data/averitec_candidates.jsonl --out-dev data/dev_averitec.jsonl
 Downloads train.json + dev.json from github.com/MichSchli/AVeriTeC into --raw if missing.
+A fresh, unseen sample: --exclude data/averitec_candidates.jsonl data/dev_averitec.jsonl --quota 8,8,8,8 --no-dev
 """
 import argparse
 import json
@@ -13,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-from rc.data import save_jsonl, validate
+from rc.data import load_jsonl, save_jsonl, validate
 from rc.llm import chat_json
 from rc.perturb import distractors, renumber
 
@@ -89,7 +90,11 @@ def main(argv=None):
     ap.add_argument("--out-dev", default="data/dev_averitec.jsonl")
     ap.add_argument("--model", default="claude-opus-5-5")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--exclude", nargs="*", default=[], help="JSONL files whose claim ids are never sampled")
+    ap.add_argument("--quota", help="test quota S,R,C,N (default 20,20,15,15, the Milestone 3 split)")
+    ap.add_argument("--no-dev", action="store_true", help="write only --out-test")
     a = ap.parse_args(argv)
+    quota = dict(zip(TEST_QUOTA, map(int, a.quota.split(",")))) if a.quota else TEST_QUOTA
 
     raw = Path(a.raw)
     raw.mkdir(parents=True, exist_ok=True)
@@ -114,8 +119,10 @@ def main(argv=None):
     print(f"{len(kept)} classified science/technology")
 
     rng = random.Random(a.seed)
-    taken = set()
-    test, dev = sample(kept, TEST_QUOTA, rng, taken), sample(kept, DEV_QUOTA, rng, taken)
+    taken = {c["id"] for f in a.exclude for c in load_jsonl(f)}
+    print(f"excluding {len(taken)} claim ids already used")
+    test = sample(kept, quota, rng, taken)
+    dev = [] if a.no_dev else sample(kept, DEV_QUOTA, rng, taken)
     for split in (test, dev):
         for c in split:
             if len(c["passages"]) < 3:  # pad to 3 with topically related distractors from other AVeriTeC claims
@@ -123,8 +130,10 @@ def main(argv=None):
                 renumber(c)
             validate(c, gold=False)
     save_jsonl(test, a.out_test)
-    save_jsonl(dev, a.out_dev)
-    print(f"test candidates: {len(test)} -> {a.out_test}; dev: {len(dev)} -> {a.out_dev}")
+    if not a.no_dev:
+        save_jsonl(dev, a.out_dev)
+    counts = {k: sum(c["label"] == k for c in test) for k in quota}
+    print(f"test candidates: {len(test)} {counts} -> {a.out_test}; dev: {len(dev)}" + ("" if a.no_dev else f" -> {a.out_dev}"))
 
 
 if __name__ == "__main__":
