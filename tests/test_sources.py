@@ -13,3 +13,8 @@ def test_registry_then_interest_then_llm():
     assert tier("samsung.com", ["Samsung Galaxy S24"], 1) == (3, "interested")  # a maker on its own product
     assert tier("news.samsung.com", ["Galaxy S24", "Samsung Galaxy S23"], 2) == (3, "interested")
     assert tier("phonearena.com", ["Pixel 9"], 2) == (2, "llm")                 # unknown site: the LLM's guess
+
+
+def test_consumer_tech_seed_domains():
+    assert lookup("laptopmag.com") == 1 and lookup("macrumors.com") == 2 and lookup("droid-life.com") == 2
+    assert tier("support.apple.com", ["iPhone 16 Pro Max"], 1) == (3, "registry")  # interest rule cannot see "apple"

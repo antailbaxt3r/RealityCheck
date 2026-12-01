@@ -6,13 +6,17 @@ tier(domain, entities, llm_tier) -> (tier, how), how in {"registry", "interested
 TIER1 = ["who.int", "cdc.gov", "fda.gov", "nih.gov", "ncbi.nlm.nih.gov", "ema.europa.eu", "nasa.gov", "noaa.gov",
          "ipcc.ch", "nature.com", "science.org", "thelancet.com", "nejm.org", "bmj.com", "jamanetwork.com",
          "cochranelibrary.com", "sciencedirect.com", "springer.com", "wiley.com", "plos.org", "cell.com",
-         "notebookcheck.net", "gsmarena.com", "consumerreports.org", "rtings.com", "anandtech.com", "dxomark.com"]
+         "notebookcheck.net", "gsmarena.com", "consumerreports.org", "rtings.com", "anandtech.com", "dxomark.com",
+         "laptopmag.com"]
 TIER2 = ["reuters.com", "apnews.com", "afp.com", "bbc.com", "bbc.co.uk", "nytimes.com", "washingtonpost.com",
          "theguardian.com", "npr.org", "theverge.com", "arstechnica.com", "wired.com", "cnet.com", "engadget.com",
          "tomshardware.com", "techcrunch.com", "politifact.com", "factcheck.org", "snopes.com", "fullfact.org",
          "healthfeedback.org", "sciencefeedback.co", "statnews.com", "scientificamerican.com", "newscientist.com",
-         "arxiv.org", "medrxiv.org", "biorxiv.org"]
-TIER3 = ["prnewswire.com", "businesswire.com", "globenewswire.com"]  # press-release wires: always an interested party
+         "arxiv.org", "medrxiv.org", "biorxiv.org",
+         "macrumors.com", "9to5mac.com", "imore.com", "cultofmac.com", "idropnews.com", "bgr.com", "droid-life.com",
+         "beebom.com"]
+# press-release wires, plus makers whose product names omit the company (an "iPhone" claim never says "apple")
+TIER3 = ["prnewswire.com", "businesswire.com", "globenewswire.com", "apple.com"]
 TIER4 = ["reddit.com", "x.com", "twitter.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com",
          "medium.com", "quora.com", "substack.com", "blogspot.com", "wordpress.com"]
 REGISTRY = {d: t for t, ds in ((1, TIER1), (2, TIER2), (3, TIER3), (4, TIER4)) for d in ds}
