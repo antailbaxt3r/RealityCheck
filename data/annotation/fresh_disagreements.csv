@@ -1,18 +1,18 @@
 claim_id,pid,field,a,b,final
-av-1099,CLAIM,label,NEE,Refuted,
-av-1099,P4,relation,not_applicable,refutes,
-av-1099,P4,decisive,False,True,
-av-0105,CLAIM,edge_cases,"['comparison', 'low_reliability_only', 'multi_part']","['comparison', 'multi_part']",
-av-0105,P5,relation,supports,not_applicable,
-av-1424,CLAIM,edge_cases,"['multi_part', 'partial_support', 'topical_distractor']","['entity_version_mismatch', 'low_reliability_only', 'multi_part', 'partial_support', 'topical_distractor']",
-av-1424,P1,relation,supports,not_applicable,
-av-0511,CLAIM,label,Refuted,NEE,
-av-0511,P2,relation,refutes,not_applicable,
-av-0511,P2,decisive,True,False,
-av-0511,P5,relation,refutes,not_applicable,
-av-2548,CLAIM,label,Refuted,NEE,
-av-2548,P4,relation,refutes,supports,
-av-2548,P4,decisive,True,False,
-av-1302,CLAIM,label,Refuted,NEE,
-av-1302,P4,relation,refutes,not_applicable,
-av-1302,P4,decisive,True,False,
+av-1099,CLAIM,label,NEE,Refuted,Refuted
+av-1099,P4,relation,not_applicable,refutes,refutes
+av-1099,P4,decisive,False,True,y
+av-0105,CLAIM,edge_cases,"['comparison', 'low_reliability_only', 'multi_part']","['comparison', 'multi_part']",comparison; multi_part; low_reliability_only
+av-0105,P5,relation,supports,not_applicable,supports
+av-1424,CLAIM,edge_cases,"['multi_part', 'partial_support', 'topical_distractor']","['entity_version_mismatch', 'low_reliability_only', 'multi_part', 'partial_support', 'topical_distractor']",multi_part; partial_support; low_reliability_only; topical_distractor; entity_version_mismatch
+av-1424,P1,relation,supports,not_applicable,not_applicable
+av-0511,CLAIM,label,Refuted,NEE,NEE
+av-0511,P2,relation,refutes,not_applicable,not_applicable
+av-0511,P2,decisive,True,False,n
+av-0511,P5,relation,refutes,not_applicable,not_applicable
+av-2548,CLAIM,label,Refuted,NEE,Refuted
+av-2548,P4,relation,refutes,supports,refutes
+av-2548,P4,decisive,True,False,y
+av-1302,CLAIM,label,Refuted,NEE,Refuted
+av-1302,P4,relation,refutes,not_applicable,refutes
+av-1302,P4,decisive,True,False,y
