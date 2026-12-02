@@ -1,5 +1,5 @@
 claim_id,pid,claim,claim_date,source,url,date,passage,label,edge_cases,tier,relation,decisive,notes
-av-1108,CLAIM,Hand-washing with an ordinary soap protects against COVID-19.,2020-03-13,,,,,Supported,topical_distractor,,,,claude-draft
+av-1108,CLAIM,Hand-washing with an ordinary soap protects against COVID-19.,2020-03-13,,,,,Supported,topical_distractor,,,,
 av-1108,P1,,,dettol.co.uk,https://www.dettol.co.uk/common-infections/coronavirus/understanding-coronavirus/,,"Q: How can people protect themselves and others from catching covid 19?
 A: - Wash your hands regularly with soap and water or clean them with alcohol-based hand rub.
 - Maintain at least 1 metre distance between you and people coughing or sneezing.
@@ -12,7 +12,7 @@ av-1108,P2,,,cdc.gov,https://www.cdc.gov/coronavirus/2019-ncov/community/disinfe
 A: Yes The CDC states that,... The most reliable way to prevent infection from surfaces is to regularly wash hands with soap and water",,,1,supports,y,
 av-1108,P3,,,britannica.com,https://www.britannica.com/science/quinine,,"Q: Is quinine used as anti-viral drug against Covid-19?
 A: Quinine is used chiefly in the treatment of malaria.",,,2,irrelevant,n,
-av-3226,CLAIM,"US President Donald Trump following his positive diagnosis of COVID-19, was given treatment developed from the use of fetal tissue, made by the company Regeneron.",2020-10-07,,,,,Supported,multi_part,,,,claude-draft
+av-3226,CLAIM,"US President Donald Trump following his positive diagnosis of COVID-19, was given treatment developed from the use of fetal tissue, made by the company Regeneron.",2020-10-07,,,,,Supported,multi_part,,,,
 av-3226,P1,,,abc.net.au,https://www.abc.net.au/news/2020-10-03/donald-trump-experiment-coronavirus-treatment-what-we-know/12728896,,"Q: Was Trump given a Covid-19 treatment made by Regeneron?
 A: Yes The President's physician, Sean Conley, said in a statement that Mr Trump ""remains fatigued but in good spirits"" after receiving an intravenous dose of Regeneron Pharmaceuticals' dual antibody.",,,2,supports,y,
 av-3226,P2,,,abc.net.au,https://www.abc.net.au/news/2020-10-03/donald-trump-experiment-coronavirus-treatment-what-we-know/12728896,,"Q: What is Regenron's Covid-19  dual antibody?
@@ -23,16 +23,16 @@ av-3226,P4,,,washingtonpost.com,https://www.washingtonpost.com/health/trump-anti
 A: These antibodies were then tested against a replica of COVID-19 that was present in what is called a “cell line,” meant to simulate the virus' effect on the human body.",,,2,not_applicable,n,
 av-3226,P5,,,washingtonpost.com,https://www.washingtonpost.com/health/trump-antibody-treatment-fetal-tissue/2020/10/08/92f9b2d6-0971-11eb-9be6-cf25fb429f1a_story.html,,"Q: What cell lines were used?
 A: The effectiveness of the antibody therapy was tested by employing a fetal tissue cell line from the 1980s widely used in biomedical research, according to Regeneron Pharmaceuticals, its manufacturer. The cell line is old enough that it would fall outside restrictions on federal funding of fetal tissue research the Trump administration imposed last year, according to National Institutes of Health guidelines.",,,2,supports,y,
-av-1256,CLAIM,The USA has succeeded in reducing greenhouse emissions in previous years.,2020-02-11,,,,,Supported,,,,,claude-draft
+av-1256,CLAIM,The USA has succeeded in reducing greenhouse emissions in previous years.,2020-02-11,,,,,Supported,comparison,,,,
 av-1256,P1,,,epa.gov,https://web.archive.org/web/20210330143916/https://www.epa.gov/sites/production/files/2019-02/documents/us-ghg-inventory-2019-main-text.pdf,,"Q: When did greenhouse gas emissions drop in the USA?
 A: In 2017, total gross U.S. greenhouse gas emissions were 6,472.3 MMT, or million metric tons, carbon dioxide (CO2) Eq.",,,1,supports,y,
 av-1256,P2,,,epa.gov,https://web.archive.org/web/20210330143916/https://www.epa.gov/sites/production/files/2019-02/documents/us-ghg-inventory-2019-main-text.pdf,,"Q: What were the total gross U.S. greenhouse gas emissions in 2007?
 A: In 2007, total gross U.S. greenhouse gas emissions were 7,371 MMT.",,,1,supports,y,
 av-1256,P3,,,rhg.com,https://web.archive.org/web/20210221193311/https://rhg.com/research/preliminary-us-emissions-estimates-for-2018/,,"Q: Did the total gross U.S. greenhouse gas emissions rise after 2017?
-A: Yes After three years of decline, US carbon dioxide (CO2) emissions rose sharply last year. Based on preliminary power generation, natural gas, and oil consumption data, we estimate emissions increased by 3.4% in 2018.",,,2,supports,y,
-av-1099,CLAIM,"Gargling warm water with salt or vinegar can eliminate the novel coronavirus, COVID-19.",2020-03-14,,,,,Refuted,topical_distractor,,,,claude-draft
+A: Yes After three years of decline, US carbon dioxide (CO2) emissions rose sharply last year. Based on preliminary power generation, natural gas, and oil consumption data, we estimate emissions increased by 3.4% in 2018.",,,2,not_applicable,n,
+av-1099,CLAIM,"Gargling warm water with salt or vinegar can eliminate the novel coronavirus, COVID-19.",2020-03-14,,,,,Refuted,,,,,
 av-1099,P1,,,who.int,https://web.archive.org/web/20210627234441/https://www.who.int/emergencies/diseases/novel-coronavirus-2019/question-and-answers-hub/q-a-detail/coronavirus-disease-covid-19,,"Q: Is gargling warm water with salt or vinegar listed as an effective treatment for COVID-19 by the World Health Organization (WHO)?
-A: No No, gargling warm water with salt or vinegar is not listed as an effective treatment for COVID-19 by the World Health Organization (WHO).",,,1,refutes,y,
+A: No No, gargling warm water with salt or vinegar is not listed as an effective treatment for COVID-19 by the World Health Organization (WHO).",,,1,not_applicable,n,
 av-1099,P2,,,breatheclearinstitute.com,https://www.breatheclearinstitute.com/blog/treatment/home-remedies-for-relieving-a-sore-throat,,"Q: What are the benefits of gargling warm water with salt or vinegar?
 A: Salt Water Gargle
 
@@ -40,9 +40,9 @@ Gargling salt water can offer some much needed relief when you’re suffering fr
 
 Apple Cider Vinegar 
 
-There are a few different ways to use apple cider vinegar to soothe your sore throat. You can create an apple cider vinegar gargle by mixing 1 teaspoon of apple cider vinegar with ½ teaspoon of salt and 8 ounces of warm water. Another way to use apple cider vinegar is to mix it with honey and warm water. It can also be used in teas, with green tea or licorice root tea.",,,4,not_applicable,n,
+There are a few different ways to use apple cider vinegar to soothe your sore throat. You can create an apple cider vinegar gargle by mixing 1 teaspoon of apple cider vinegar with ½ teaspoon of salt and 8 ounces of warm water. Another way to use apple cider vinegar is to mix it with honey and warm water. It can also be used in teas, with green tea or licorice root tea.",,,2,not_applicable,n,
 av-1099,P3,,,,,,"Q: When was the claim made?
-A: 23 March 2020",,,4,irrelevant,n,
+A: 23 March 2020",,,4,not_applicable,n,
 av-1099,P4,,,who.int,https://www.who.int/docs/default-source/documents/social-determinants-of-health/covid19-advice-older-adults-qandas-cleared.pdf,,"Q: Has treatment been found to treat COVID-19 as of the 23rd of March 2020?
 A: While some western, traditional or home remedies may provide comfort and
 alleviate symptoms of mild COVID-19, there are no medicines that have been
@@ -51,41 +51,41 @@ However, there are several ongoing clinical trials of both western and tradition
 medicines. WHO is coordinating efforts to develop vaccines and medicines to
 prevent and treat COVID-19 and will continue to provide updated information as
 soon as research results become available.",,,1,refutes,y,
-av-0729,CLAIM,"Chinese are not taking any medicine or vaccine of coronavirus and are treating themselves at their homes with heat. They take hot steam, do hot gargles, and have hot tea four times a day each. This kills the virus in 4 days and they are free of coronavirus on 5th day.",2020-05-13,,,,,Refuted,multi_part; topical_distractor,,,,claude-draft
+av-0729,CLAIM,"Chinese are not taking any medicine or vaccine of coronavirus and are treating themselves at their homes with heat. They take hot steam, do hot gargles, and have hot tea four times a day each. This kills the virus in 4 days and they are free of coronavirus on 5th day.",2020-05-13,,,,,NEE,multi_part; condition_mismatch; topical_distractor,,,,
 av-0729,P1,,,who.int,https://web.archive.org/web/20210308083918/https://www.who.int/emergencies/diseases/novel-coronavirus-2019/question-and-answers-hub/q-a-detail/coronavirus-disease-covid-19,,"Q: What is the WHO recommendation for other forms of medication for COVID-19
 A: WHO does not recommend self-medication with any medicines, including antibiotics, as a prevention or cure for COVID-19",,,1,not_applicable,n,
 av-0729,P2,,,theguardian.com,https://www.theguardian.com/media/2020/mar/28/dangerous-cures-and-viral-hoaxes-common-coronavirus-myths-busted,,"Q: Has steam or drinking hot water been known to cure the coronavirus
-A: “It is very simply not true that you can prevent viral infection by drinking water, if for no other reason than the main method of transmission for coronavirus appears to be droplets landing on surfaces, not virus stuck in your throat",,,2,refutes,y,
+A: “It is very simply not true that you can prevent viral infection by drinking water, if for no other reason than the main method of transmission for coronavirus appears to be droplets landing on surfaces, not virus stuck in your throat",,,2,not_applicable,n,
 av-0729,P3,,,twitter.com,https://web.archive.org/web/20210406035512/https://twitter.com/FaheemYounus/status/1239705900908253190,,"Q: Have any medical personnel commented on the claim?
 A: The Chief Quality Officer and Chief of Infectious Diseases from the University of Maryland, Dr Faheem Younus tweeted
 
 Most young patients with Coronavirus will be able to hold their breaths for much longer than 10 seconds. And many elderly without the virus won’t be able to do it.",,,4,irrelevant,n,
-av-0105,CLAIM,"Sweden, despite never having had lockdown, has a lower COVID-19 death rate than Spain, Italy, and the United Kingdom.",2020-08-16,,,,,NEE,low_reliability_only; comparison; multi_part,,,,claude-draft
+av-0105,CLAIM,"Sweden, despite never having had lockdown, has a lower COVID-19 death rate than Spain, Italy, and the United Kingdom.",2020-08-16,,,,,NEE,comparison; multi_part,,,,
 av-0105,P1,,,archive.ph,https://archive.ph/68Lcu#selection-2143.4-2147.5,,"Q: What was the death rate in Sweden as a result of COVID-19?
-A: 56.66 deaths per 100,000 inhabitants.",,,4,supports,n,
+A: 56.66 deaths per 100,000 inhabitants.",,,4,not_applicable,n,
 av-0105,P2,,,archive.ph,https://archive.ph/68Lcu#selection-2099.4-2103.5,,"Q: What was the death rate in Spain as a result of COVID-19?
-A: 61.17 deaths per 100,000 inhabitants.",,,4,supports,n,
+A: 61.17 deaths per 100,000 inhabitants.",,,4,not_applicable,n,
 av-0105,P3,,,archive.ph,https://archive.ph/68Lcu#selection-2125.0-2125.5,,"Q: What was the death rate in Italy as a result of COVID-19?
-A: 58.27 deaths per 100,000 inhabitants.",,,4,supports,n,
+A: 58.27 deaths per 100,000 inhabitants.",,,4,not_applicable,n,
 av-0105,P4,,,archive.ph,https://archive.ph/68Lcu#selection-2033.5-2037.5,,"Q: What was the death rate in the U.K. as a result of COVID-19?
-A: 70.10 deaths per 100,000 inhabitants.",,,4,supports,n,
+A: 70.10 deaths per 100,000 inhabitants.",,,4,not_applicable,n,
 av-0105,P5,,,,,,"Q: Which countries in the E.U. plus Switzerland, Norway, and the U.K. had a localized or national lockdown?
-A: Belgium, U.K.,Spain, Italy, France, Ireland, Netherlands, Switzerland, Luxembourg, Portugal, Romania, Germany, Denmark, Austria, Bulgaria, Hungery, Slovenia, Finland, Norway, Estonia, Poland, Croatia, Czec Republic, Lithuania, Greece, Malta, Cyprus, Slovakia",,,4,supports,n,
-av-0328,CLAIM,Bonnie Henry issued advice about living with the threat of Covid-19.,2020-07-13,,,,,Supported,topical_distractor,,,,claude-draft
+A: Belgium, U.K.,Spain, Italy, France, Ireland, Netherlands, Switzerland, Luxembourg, Portugal, Romania, Germany, Denmark, Austria, Bulgaria, Hungery, Slovenia, Finland, Norway, Estonia, Poland, Croatia, Czec Republic, Lithuania, Greece, Malta, Cyprus, Slovakia",,,4,not_applicable,n,
+av-0328,CLAIM,Bonnie Henry issued advice about living with the threat of Covid-19.,2020-07-13,,,,,Supported,topical_distractor,,,,
 av-0328,P1,,,nccid.ca,https://nccid.ca/partner/bonnie-henry/,,"Q: Is Bonnie Henry qualified to give sound medical advice
 A: Yes Dr. Bonnie Henry, MD MPH FRCPC, Deputy Provincial Health Officer for the Province of British Columbia, and Associate Professor, UBC School of Population of Public Health, is a specialist in Public Health and Preventive Medicine and is Board Certified in Preventive Medicine in the U.S",,,1,not_applicable,n,
 av-0328,P2,,,globalnews.ca,https://globalnews.ca/news/8579138/b-c-could-lift-some-covid-19-restrictions-by-feb-21-top-doctor-says/,,"Q: Has Bonnie Henry made any statements concerning the Covid-19 pandemic
 A: Yes An example is when she made a statement about the easing of restrictions imposed due to the pandemic",,,2,supports,y,
 av-0328,P3,,,coronavirus.jhu.edu,https://web.archive.org/web/20210304145142/https://coronavirus.jhu.edu/map.html,,"Q: What percentage of world's Covid-19 cases are from USA?
-A: about 25%",,,1,irrelevant,n,
-av-1424,CLAIM,"Hong Kong uses AI technology using facial recognition to identify protesters if they so much as do anything on the street, so they can follow up with them and detain them later.",2019-12-20,,,,,NEE,low_reliability_only; entity_version_mismatch; topical_distractor,,,,claude-draft
+A: about 25%",,,2,irrelevant,n,
+av-1424,CLAIM,"Hong Kong uses AI technology using facial recognition to identify protesters if they so much as do anything on the street, so they can follow up with them and detain them later.",2019-12-20,,,,,NEE,multi_part; partial_support; low_reliability_only; topical_distractor; entity_version_mismatch,,,,
 av-1424,P1,,,cnbc.com,https://www.cnbc.com/2019/08/26/alibaba-backed-chinese-ai-firm-megvii-files-for-hong-kong-ipo.html,,"Q: Does Hong Kong use facial recognition in public places?
 A: Yes Facial recognition is a key part of China’s drive to become a world leader in AI technology by 2030,",,,2,not_applicable,n,
 av-1424,P2,,,participedia.net,https://participedia.net/case/8091,,"Q: Does Hong Kong use facial recognition to identify and prosecute protestors?
 A: Hong Kong authorities have implemented tracking methods in an attempt to curtail civil unrest by tracking protestors via facial recognition cameras and their cell phones.",,,4,supports,n,
 av-1424,P3,,,nhs.uk,https://www.nhs.uk/conditions/coronavirus-covid-19/symptoms/,,"Q: Can you hold your breath for 10 seconds if you have Covid-19?
 A: It is possible to have no symptoms but still be positive for Covid-19. Therefore if a person could hold their breath for ten seconds before contracting covid 19, it is possible that they would still be able to do so even with Covid 19.",,,1,irrelevant,n,
-av-0494,CLAIM,"A grocery store worker who wore a mask for hours at a time got a lung infection (pleurisy,) from “breathing in her own bacteria”.",2020-06-18,,,,,NEE,low_reliability_only,,,,claude-draft
+av-0494,CLAIM,"A grocery store worker who wore a mask for hours at a time got a lung infection (pleurisy,) from “breathing in her own bacteria”.",2020-06-18,,,,,NEE,condition_mismatch,,,,
 av-0494,P1,,,healthy.kaiserpermanente.org,https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.pleurisy.tj8148,,"Q: What is pluerisy?
 A: Pleurisy is swelling (inflammation) of the thin layers of tissue (pleura) covering the lungs and the chest wall.",,,2,not_applicable,n,
 av-0494,P2,,,healthy.kaiserpermanente.org,https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.pleurisy.tj8148,,"Q: What causes pleurisy?
@@ -95,20 +95,20 @@ Other causes of pleurisy include air leaking into the pleural cavity from a hole
 
 Other conditions may also cause pleurisy. These include rheumatoid arthritis, lupus, sickle cell crisis, pulmonary embolism, or pancreatitis. Pleurisy may also develop as a complication of heart surgery.",,,2,not_applicable,n,
 av-0494,P3,,,,,,"Q: Can you catch a virus by breathing in your own bacteria?
-A: No you would be breathing in a virus you already have.",,,4,refutes,n,
-av-3522,CLAIM,Face masks cause hypoxia.,2020-09-01,,,,,Refuted,topical_distractor,,,,claude-draft
+A: No you would be breathing in a virus you already have.",,,4,not_applicable,n,
+av-3522,CLAIM,Face masks cause hypoxia.,2020-09-01,,,,,Refuted,condition_mismatch; topical_distractor,,,,
 av-3522,P1,,,lung.org,https://www.lung.org/blog/covid-masks,,"Q: Do masks cause oxygen restriction in healthy individuals?
 A: No Masks are worn all day by medical professionals in hospital settings without issue,   The masks are designed to be breathed through and there is no evidence that low oxygen levels occur.",,,2,refutes,y,
 av-3522,P2,,,lung.org,https://www.lung.org/blog/covid-masks,,"Q: Can masks cause oxygen restriction in individuals with previous lung and breathing problems?
 A: There is some evidence, however, that prolonged use of N-95 masks in patients with preexisting lung disease could cause some build-up of carbon dioxide levels in the body. People with preexisting lung problems should discuss mask wearing concerns with their health care providers.",,,2,not_applicable,n,
 av-3522,P3,,,esa.org,https://www.esa.org/esa/wp-content/uploads/2012/12/hypoxia.pdf,,"Q: What is hypoxia?
 A: Hypoxia means “low oxygen.” In aquatic ecosystems, low oxygen usually means a concentration of
-less than 2-3 milligrams of oxygen per liter of water (mg/l).",,,2,irrelevant,n,
+less than 2-3 milligrams of oxygen per liter of water (mg/l).",,,1,irrelevant,n,
 av-3522,P4,,,medicalnewstoday.com,https://www.medicalnewstoday.com/articles/hypoxia#definition,,"Q: What is hypoxia?
 A: Hypoxia refers to cells or tissues not having enough oxygen to function effectively.",,,2,not_applicable,n,
 av-3522,P5,,,lung.org,https://www.lung.org/blog/covid-masks,,"Q: Does face masks cause hypoxia?
 A: Absolutely not. We wear masks all day long in the hospital. The masks are designed to be breathed through and there is no evidence that low oxygen levels occur. There is some evidence, however, that prolonged use of N-95 masks in patients with preexisting lung disease could cause some build-up of carbon dioxide levels in the body. People with preexisting lung problems should discuss mask wearing concerns with their health care providers. There is absolutely no scientific evidence that mask wearing or physical distancing weakens the immune system.",,,2,refutes,y,
-av-1035,CLAIM,"American automakers, including Ford and General Motors, are manufacturing much needed medical ventilators “right now.”",2020-03-21,,,,,Refuted,,,,,claude-draft
+av-1035,CLAIM,"American automakers, including Ford and General Motors, are manufacturing much needed medical ventilators “right now.”",2020-03-21,,,,,Refuted,multi_part,,,,
 av-1035,P1,,,media.gm.com,https://web.archive.org/web/20210712105249/https://media.gm.com/media/us/en/gm/home.detail.html/content/Pages/news/us/en/2020/mar/0327-coronavirus-update-6-kokomo.html,,"Q: Did Ford and General Motors manufacture ventilators during the COVID-10 pandemic?
 A: Yes General Motors and Ventec Life Systems announced that the car company would begin retooling its manufacturing facility in Kokomo, Indiana, to make “critical care ventilators” that could be ready to “ship as soon as next month.”",,,3,not_applicable,n,
 av-1035,P2,,,media.gm.com,https://web.archive.org/web/20210712105249/https://media.gm.com/media/us/en/gm/home.detail.html/content/Pages/news/us/en/2020/mar/0327-coronavirus-update-6-kokomo.html,,"Q: Did this happen before Trump made his claim it was happening ""right now""?
@@ -121,18 +121,18 @@ av-1035,P3,,,forbes.com,https://www.forbes.com/sites/marleycoyne/2020/03/23/gm-a
 A: Yes Days after the claim was Tweeted Forbes reported Mar 23, 2020, - Though President Trump insisted this weekend that American automakers were already producing ventilators without his having to compel them using the Defense Production Act, the AP reported Monday that Ford, General Motors and Tesla are months away from being able to convert their factories into medical supply production facilities. On Sunday, the president tweeted: “Ford, General Motors and Tesla are being given the go ahead to make ventilators and other metal products, FAST! @fema Go for it auto execs, lets see how good you are?” 
 
 Forbes further clarified - Neither Ford nor General Motors is making ventilators right now, and while Tesla’s Elon Musk has said his company is “working on it,” there’s no evidence to suggest that production is underway, and it could take months to get there, according to the AP report.",,,2,refutes,y,
-av-0511,CLAIM,Myanmar citizens to get free phone internet.,2020-06-16,,,,,Refuted,,,,,claude-draft
+av-0511,CLAIM,Myanmar citizens to get free phone internet.,2020-06-16,,,,,NEE,,,,,
 av-0511,P1,,,asia.nikkei.com,https://web.archive.org/web/20210721114148/https://asia.nikkei.com/Business/Aerospace-Defense/Myanmar-to-launch-its-first-satellite-in-2021-with-Japan-s-help2,,"Q: What kind of satellite is being built by Myanmar
 A: An earth observation satellite",,,2,not_applicable,n,
 av-0511,P2,,,asia.nikkei.com,https://web.archive.org/web/20210721114148/https://asia.nikkei.com/Business/Aerospace-Defense/Myanmar-to-launch-its-first-satellite-in-2021-with-Japan-s-help2,,"Q: Is the satellite supposed to also deliver free internet access to the people of Myanmar
-A: No It will be used to raise productivity in agriculture, as well as to prevent and reduce damage from disasters and monitor environmental pollution",,,2,refutes,y,
+A: No It will be used to raise productivity in agriculture, as well as to prevent and reduce damage from disasters and monitor environmental pollution",,,2,not_applicable,n,
 av-0511,P3,,,perma.cc,https://perma.cc/A2D8-T6JS,,"Q: What was the reason the claim says Myanmar citizens are to get free phone internet?
 A: Myanmar citizens to get free phone internet when  its own satellite using Japan’s technology is launched.",,,4,not_applicable,n,
 av-0511,P4,,,,,,"Q: Was Myanmar launching a satellite at the time of the claim (2020)
 A: Yes Myanmar Aerospace Engineering University, was launching what it called a 'micro satellite'",,,4,not_applicable,n,
 av-0511,P5,,,,,,"Q: Was the satellite going to provide free mobile internet to myanmar citizens?
-A: No it will only give images, its not a communication satellite.",,,4,refutes,n,
-av-0836,CLAIM,Wisconsin is clearly seeing a decline in COVID infections,2020-04-21,,,,,Refuted,,,,,claude-draft
+A: No it will only give images, its not a communication satellite.",,,4,not_applicable,n,
+av-0836,CLAIM,Wisconsin is clearly seeing a decline in COVID infections,2020-04-21,,,,,Refuted,quantity_mismatch,,,,
 av-0836,P1,,,covid19.healthdata.org,https://web.archive.org/web/20210307062237/https://covid19.healthdata.org/united-states-of-america/wisconsin?view=daily-deaths&tab=trend,,"Q: How many confirmed cases in Wisconsin during this time period?
 A: Zooming in to the last six days (April 15 to 20), Wisconsin had between 147 and 170 new confirmed cases per day. The tally was lower the days before that due to a lower number of tests being performed.
 
@@ -147,7 +147,7 @@ av-0836,P3,,,projects.jsonline.com,https://web.archive.org/web/20210323130559/ht
 A: There are a lot of ways to slice the coronavirus data, but this is an exaggeration.
 
 New cases and deaths in the week before this claim were roughly in line with both the preceding week and the averages for the month of April. Hospitalizations had dropped somewhat from the week prior, but were holding steady for the five preceding days.",,,2,refutes,y,
-av-0979,CLAIM,COVID-19 virus could be spread from shoes.,2020-03-30,,,,,Supported,conflict_equal_tier,,,,claude-draft
+av-0979,CLAIM,COVID-19 virus could be spread from shoes.,2020-03-30,,,,,Supported,condition_mismatch,,,,
 av-0979,P1,,,mohfw.gov.in,https://www.mohfw.gov.in/pdf/FAQ.pdf,,"Q: How is COVID-19 primarily spread?
 A: The
 disease can spread from person to person through small droplets from
@@ -158,17 +158,17 @@ objects or surfaces, then touching their eyes, nose or mouth. People
 can also catch COVID-19 if they breathe in droplets from a person
 with COVID-19 who coughs out or exhales droplets.",,,1,not_applicable,n,
 av-0979,P2,,,ctvnews.ca,https://www.ctvnews.ca/health/coronavirus/should-i-be-worried-about-covid-19-and-clothing-experts-say-it-depends-on-your-job-1.4865831,,"Q: Can clothing, like shoes, transmit COVID-19?
-A: No Unless someone is coughing on you, or your clothing is in contact with a high-contact surface, it’s not so likely that the virus would remain on your clothes",,,2,refutes,n,
+A: No Unless someone is coughing on you, or your clothing is in contact with a high-contact surface, it’s not so likely that the virus would remain on your clothes",,,2,not_applicable,n,
 av-0979,P3,,,ctvnews.ca,https://www.ctvnews.ca/health/coronavirus/should-i-be-worried-about-covid-19-and-clothing-experts-say-it-depends-on-your-job-1.4865831,,"Q: Can clothing, like shoes, transmit COVID-19?
 A: Yes If you work in a high risk environment, like at a hospital, and people are coughing on you, then clothing and shoes could transmit the virus.",,,2,supports,y,
-av-1162,CLAIM,"HHS has designated the coronavirus test as an essential health benefit. That means, by definition, it's covered in the private health insurance of every American, as well as covered by Medicare and Medicaid.",2020-03-04,,,,,NEE,partial_support; multi_part; low_reliability_only,,,,claude-draft
+av-1162,CLAIM,"HHS has designated the coronavirus test as an essential health benefit. That means, by definition, it's covered in the private health insurance of every American, as well as covered by Medicare and Medicaid.",2020-03-04,,,,,NEE,multi_part; partial_support,,,,
 av-1162,P1,,,medicare.gov,https://web.archive.org/web/20210221001725/https://www.medicare.gov/coverage/coronavirus-disease-2019-covid-19-tests,,"Q: Does Medicare cover the Corona test?
 A: Yes Medicare Part B (Medical Insurance) covers a test to see if you have coronavirus (officially called coronavirus disease 2019 or COVID-19).",,,1,supports,n,
 av-1162,P2,,,cms.gov,https://web.archive.org/web/20210220094633/https://www.cms.gov/newsroom/press-releases/cms-develops-additional-code-coronavirus-lab-tests,,"Q: Does Medicaid cover the corona test?
 A: Yes “Our new code will help encourage doctors and laboratories to use these essential tests for patients who need them. At the same time, we are providing critical information to our 130 million beneficiaries, many of whom are understandably wondering what will be covered when it comes to this virus. CMS will continue to devote every available resource to this effort, as we cooperate with other government agencies to keep the American people safe.”",,,1,supports,n,
 av-1162,P3,,,ahip.org,https://web.archive.org/web/20210123204437/https://www.ahip.org/statement-by-the-ahip-board-of-directors-taking-action-to-address-coronavirus-covid-19/,,"Q: Is a corona test covered in the private health insurance of every American
 A: Yes We are taking decisive action to help prevent the spread of this disease, to ensure that people have coverage for and access to needed testing, and to help patients who are infected receive the care and treatment they need.",,,3,supports,n,
-av-0275,CLAIM,A study finds a diet heavy with kimchi—spiced fermented cabbage and other vegetables—helps lower South Korea's COVID-19 fatalities.,2020-07-21,,,,,Refuted,entity_version_mismatch,,,,claude-draft
+av-0275,CLAIM,A study finds a diet heavy with kimchi—spiced fermented cabbage and other vegetables—helps lower South Korea's COVID-19 fatalities.,2020-07-21,,,,,Refuted,condition_mismatch,,,,
 av-0275,P1,,,medrxiv.org,https://www.medrxiv.org/content/10.1101/2020.07.06.20147025v1,,"Q: Has there been a study on the consumption of fermented vegetables and COVID-19 mortality?
 A: Yes A study titled 'Association between consumption of fermented vegetables and COVID-19 mortality at a country level in Europe'",,,2,not_applicable,n,
 av-0275,P2,,,medrxiv.org,https://www.medrxiv.org/content/10.1101/2020.07.06.20147025v1,,"Q: Is Korea mentioned in the study on the consumption of fermented vegetables and COVID-19 mortality report?
@@ -180,9 +180,9 @@ A: However, other regions with low COVID-19 mortality also exhibit a large consu
 In Asia, fermented vegetables are highly consumed (31-34).",,,2,not_applicable,n,
 av-0275,P5,,,medrxiv.org,https://www.medrxiv.org/content/10.1101/2020.07.06.20147025v1.full-text,,"Q: Can this study be relied upon?
 A: No This article is a preprint and has not been peer-reviewed [what does this mean?]. It reports new medical research that has yet to be evaluated and so should not be used to guide clinical practice.",,,2,not_applicable,n,
-av-0336,CLAIM,South Africa has expertise in the development and trial of a range of vaccines.,2020-07-12,,,,,Supported,multi_part,,,,claude-draft
+av-0336,CLAIM,South Africa has expertise in the development and trial of a range of vaccines.,2020-07-12,,,,,Supported,multi_part,,,,
 av-0336,P1,,,jvi.asm.org,https://web.archive.org/web/20210411221740/https://jvi.asm.org/content/93/8/e02155-18/article-info,,"Q: Has South Africa developed vaccines?
-A: But there is only one locally developed human vaccine, The vaccine, developed by a team mostly from UCT, aimed to protect people against a strain of HIV. .",,,1,supports,n,
+A: But there is only one locally developed human vaccine, The vaccine, developed by a team mostly from UCT, aimed to protect people against a strain of HIV. .",,,1,supports,y,
 av-0336,P2,,,sanctr.gov.za,https://web.archive.org/web/20210226010455/http://www.sanctr.gov.za/SAClinicalTrials/tabid/169/Default.aspx,,"Q: What other experience does South Africa have in vaccine development?
 A: They have developed a technology package for the manufacture of Haemophilus influenzae type b (Hib) conjugate vaccine, and the institute is currently developing a vaccine against group b strep, or GBS. This bacterium is usually found in the gut, and can cause pneumonia and meningitis in newborns.
 
@@ -191,14 +191,14 @@ av-0336,P3,,,who.int,https://web.archive.org/web/20210226010455/https://www.who.
 A: South Africa has a history of producing human vaccines, though since the early 2000s it has not manufactured vaccines start to finish, largely due to cost.
 The country has the expertise to develop vaccines, though to date only one locally developed human vaccine has made it to the human-trial stage of testing.
 Many clinical trials are run in the country, including one currently for a potential Covid-19 vaccine.",,,1,supports,y,
-av-0358,CLAIM,The US Centers for Disease Control and Prevention has said that bubonic plague can be spread through cough droplets.,2020-07-07,,,,,Refuted,,,,,claude-draft
+av-0358,CLAIM,The US Centers for Disease Control and Prevention has said that bubonic plague can be spread through cough droplets.,2020-07-07,,,,,Refuted,entity_version_mismatch,,,,
 av-0358,P1,,,cdc.gov,https://web.archive.org/web/20210121053458/https://www.cdc.gov/plague/symptoms/index.html,,"Q: What information about the spread of the bubonic plague has the US Centers for Disease Control and Prevention (CDC) released?
 A: The bite of an infected flea causes the infection to spread.",,,1,not_applicable,n,
 av-0358,P2,,,cdc.gov,https://web.archive.org/web/20210121053458/https://www.cdc.gov/plague/symptoms/index.html,,"Q: If left untreated, can the bubonic plague form into another disease?
 A: Yes The pneumonic plague is another form of the disease which can develop from untreated bubonic plague.",,,1,not_applicable,n,
 av-0358,P3,,,cdc.gov,https://web.archive.org/web/20210121053458/https://www.cdc.gov/plague/symptoms/index.html,,"Q: How does the pneumonic plague spread?
 A: Pneumonic plague may develop from inhaling infectious droplets or may develop from untreated bubonic or septicemic plague after the bacteria spread to the lungs. The pneumonia may cause respiratory failure and shock. Pneumonic plague is the most serious form of the disease and is the only form of plague that can be spread from person to person (by infectious droplets).",,,1,refutes,y,
-av-0622,CLAIM,"A German Shephard dog in New York state, USA was the first domesticated dog in the United States to test positive for Covid-19 infection.",2020-06-02,,,,,NEE,partial_support; multi_part; topical_distractor,,,,claude-draft
+av-0622,CLAIM,"A German Shephard dog in New York state, USA was the first domesticated dog in the United States to test positive for Covid-19 infection.",2020-06-02,,,,,NEE,multi_part; partial_support; topical_distractor,,,,
 av-0622,P1,,,smithsonianmag.com,https://www.smithsonianmag.com/science-nature/why-new-coronavirus-affects-some-animals-not-others-180974689/,,"Q: Can animals catch COVID-19?
 A: Yes Recent reports of SARS-CoV-2 infecting creatures such as monkeys, dogs, ferrets, domestic cats and even a tiger have raised the possibility that the pathogen could plague other species—including, perhaps, ones already imperiled by other, non-infectious threats.",,,2,not_applicable,n,
 av-0622,P2,,,buzzfeednews.com,https://web.archive.org/web/20210701220502mp_/https://www.buzzfeednews.com/article/danvergano/coronavirus-dog-us-first,,"Q: Did a dog test positive for COVID-19?
@@ -207,7 +207,7 @@ A: Yes The Department of Agriculture’s (USDA) National Veterinary Services Lab
 The dog was tested after it displayed signs of a respiratory infection. Additionally, one of the dog’s owners had also tested positive for the disease, however, this was before the dog had shown signs of infection.",,,2,supports,n,
 av-0622,P3,,,,,,"Q: How many deaths has there been from Covid-19 in United States?
 A: 572,200",,,4,irrelevant,n,
-av-0077,CLAIM,"Drinking traditional Chinese medicine (TCM) or steroids, along with antibiotics at the onset of symptoms cures COVID-19.",2020-08-17,,,,,Refuted,multi_part,,,,claude-draft
+av-0077,CLAIM,"Drinking traditional Chinese medicine (TCM) or steroids, along with antibiotics at the onset of symptoms cures COVID-19.",2020-08-17,,,,,Refuted,multi_part,,,,
 av-0077,P1,,,who.int,https://www.who.int/emergencies/diseases/novel-coronavirus-2019/question-and-answers-hub/q-a-detail/coronavirus-disease-covid-19,,"Q: Can traditional Chinese medicine cure Covid-19?
 A: No Scientists around the world are working to find and develop treatments for COVID-19. Home remedies do not cure Covid-19.",,,1,refutes,y,
 av-0077,P2,,,who.int,https://www.who.int/emergencies/diseases/novel-coronavirus-2019/question-and-answers-hub/q-a-detail/coronavirus-disease-covid-19,,"Q: Can traditional Chinese medicine cure Covid-19?
@@ -218,7 +218,7 @@ av-0077,P4,,,who.int,https://www.who.int/emergencies/diseases/novel-coronavirus-
 A: Antibiotics do not work against viruses; they only work on bacterial infections. COVID-19 is caused by a virus, so antibiotics do not work. Antibiotics should not be used as a means of prevention or treatment of COVID-19.
 
 In hospitals, physicians will sometimes use antibiotics to prevent or treat secondary bacterial infections which can be a complication of COVID-19 in severely ill patients. They should only be used as directed by a physician to treat a bacterial infection.",,,1,refutes,y,
-av-0733,CLAIM,New Coronavirus antibody tests by Swiss pharmaceutical company Roche are 100% accurate.,2020-05-13,,,,,Refuted,topical_distractor,,,,claude-draft
+av-0733,CLAIM,New Coronavirus antibody tests by Swiss pharmaceutical company Roche are 100% accurate.,2020-05-13,,,,,Refuted,quantity_mismatch; topical_distractor,,,,
 av-0733,P1,,,assets.publishing.service.gov.uk,https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/891598/Evaluation_of_Roche_Elecsys_anti_SARS_CoV_2_PHE_200610_v8.1_FINAL.pdf,,"Q: What is the Roche test?
 A: Elecsys Anti-SARS-CoV-2 serology assay is intended for the detection of IgM and IgG
 antibodies to SARS-CoV-2 in human serum and plasma.",,,1,not_applicable,n,
@@ -233,17 +233,17 @@ days since symptom onset. The manufacturer reported a sensitivity of 100% (95%CI
 88.1-100) for samples ≥14 days post-PCR confirmation.",,,1,refutes,y,
 av-0733,P3,,,coronavirus.dc.gov,https://coronavirus.dc.gov/page/what-covid-19,,"Q: What Is COVID-19?
 A: COVID-19 is a new strain of coronavirus",,,1,irrelevant,n,
-av-2548,CLAIM,"Beta-Propiolactone is in vaccines and is known to cause cancer, suspected gastrointestinal, liver, nerve and respiratory, skin and sense organ poison.",2019-02-19,,,,,Refuted,multi_part,,,,claude-draft
+av-2548,CLAIM,"Beta-Propiolactone is in vaccines and is known to cause cancer, suspected gastrointestinal, liver, nerve and respiratory, skin and sense organ poison.",2019-02-19,,,,,NEE,multi_part; partial_support; condition_mismatch,,,,
 av-2548,P1,,,medicines.org.uk,https://web.archive.org/web/20210526225351/https://www.medicines.org.uk/emc/files/pil.9753.pdf,,"Q: Is Beta-Propiolactone in vaccines?
 A: Yes What you need to know before you receive Flucelvax Tetra
 
 beta-propiolactone, cetyltrimethylammonium bromide, or polysorbate 80, which are trace
-residues from the manufacturing process.",,,1,supports,n,
+residues from the manufacturing process.",,,3,supports,n,
 av-2548,P2,,,medicines.org.uk,https://web.archive.org/web/20210417235120/https://www.medicines.org.uk/emc/files/pil.1527.pdf#page=5,,"Q: Is Beta-Propiolactone in vaccines?
 A: Yes What Rabies Vaccine BP contains
 
 Betapropiolactone and an antibiotic called neomycin may be contained in very small amounts
-because they are used in the manufacture of the vaccine.",,,1,supports,n,
+because they are used in the manufacture of the vaccine.",,,3,supports,n,
 av-2548,P3,,,epa.gov,https://web.archive.org/web/20210323020603/https://www.epa.gov/sites/production/files/2016-09/documents/beta-propiolactone.pdf#page=1,,"Q: How does beta-propiolactone get into vaccines?
 A: beta-Propiolactone is used for vaccines, tissue grafts, surgical instruments, and enzymes, as a sterilant of
 blood plasma, water, milk, and nutrient broth, and as a vapor-phase disinfectant in enclosed spaces.",,,1,supports,n,
@@ -276,8 +276,8 @@ have been observed at the site of injection.  Lymphomas and hepatomas have been 
 following intraperitoneal injection. (1,6,8)
 In mice, hamsters, and guinea pigs dermally exposed, skin tumors have been observed. (1,6,8)
 EPA has not classified beta-propiolactone for carcinogenicity. (2)
-IARC has classified beta-propiolactone as a Group 2B, possible human carcinogen. (6)",,,1,refutes,y,
-av-0848,CLAIM,Convalescent plasma therapy showing promise against COVID-19,2020-04-20,,,,,Supported,entity_version_mismatch,,,,claude-draft
+IARC has classified beta-propiolactone as a Group 2B, possible human carcinogen. (6)",,,1,supports,n,
+av-0848,CLAIM,Convalescent plasma therapy showing promise against COVID-19,2020-04-20,,,,,Supported,entity_version_mismatch,,,,
 av-0848,P1,,,cnbc.com,https://web.archive.org/web/20210118161525/https://www.cnbc.com/2020/04/23/fda-approves-amazon-backed-columbia-study-of-plasma-covid-19-therapy.html,,"Q: What is Convalescent plasma therapy?
 A: Using convalescent plasma -- a component of blood -- as a treatment is a decades-old idea, and has been used to treat other diseases like influenza and measles. When a patient recovers from a disease, they produce antibodies to fight the presence of the antigen that caused the disease, and those proteins will remain in the blood for a few months.",,,2,not_applicable,n,
 av-0848,P2,,,jamanetwork.com,https://web.archive.org/web/20210117214740/https://jamanetwork.com/journals/jama/fullarticle/2763983,,"Q: What proof is there that Convalescent plasma therapy is working for coronavirus patients?
@@ -288,16 +288,16 @@ av-0848,P3,,,medrxiv.org,https://web.archive.org/web/20210117082008/https://www.
 A: COVID-19 is currently a big threat to global health. However, no specific antiviral agents are available for its treatment. In this work, we explored the feasibility of convalescent plasma (CP) transfusion to rescue severe patients. The results from 10 severe adult cases showed that one dose (200 mL) of CP was welltolerated and could significantly increase or maintain the neutralizing antibodies at a high level, leading to disappearance of viremia in 7 days. Meanwhile, clinical symptoms and paraclinical criteria rapidly improved within 3 days. Radiological examination showed varying degrees of absorption of lung lesions within 7 days. These results indicate that CP can serve as a promising rescue option for severe COVID-19 while the randomized trial is warranted.",,,2,supports,y,
 av-0848,P4,,,pubmed.ncbi.nlm.nih.gov,https://web.archive.org/web/20210123013338/https://pubmed.ncbi.nlm.nih.gov/15616839/,,"Q: What proof is there that Convalescent plasma therapy is working for coronavirus patients?
 A: In order to evaluate the efficacy of convalescent plasma therapy in the treatment of patients with severe acute respiratory syndrome (SARS), 80 SARS patients were given convalescent plasma at Prince of Wales Hospital, Hong Kong, between 20 March and 26 May 2003. Good outcome was defined as discharge by day 22 following the onset of SARS symptoms. Poor outcome was defined as death or hospitalization beyond 22 days. A higher day-22 discharge rate was observed among patients who were given convalescent plasma before day 14 of illness (58.3% vs 15.6%; P<0.001) and among those who were PCR positive and seronegative for coronavirus at the time of plasma infusion (66.7% vs 20%; P=0.001).",,,1,not_applicable,n,
-av-0900,CLAIM,Kalonji or black cumin seeds contain 100% Hydroxychloroquine which can cure Coronavirus.,2020-04-10,,,,,Refuted,multi_part; topical_distractor,,,,claude-draft
+av-0900,CLAIM,Kalonji or black cumin seeds contain 100% Hydroxychloroquine which can cure Coronavirus.,2020-04-10,,,,,Refuted,multi_part,,,,
 av-0900,P1,,,ncbi.nlm.nih.gov,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3551137/,,"Q: Do Kalonji seeds contain 100% Hydroxychloroquine?
 A: No Hydroxychloroquine is not listed as part of the seeds components.",,,1,refutes,y,
 av-0900,P2,,,who.int,https://www.who.int/docs/default-source/documents/social-determinants-of-health/covid19-advice-older-adults-qandas-cleared.pdf?sfvrsn=2e17964b_6,,"Q: Has a COVID-19 cure been found from the date of this claim?
 A: While some western, traditional or home remedies may provide comfort and
 alleviate symptoms of mild COVID-19, there are no medicines that have been
-shown to prevent or cure the disease.",,,1,refutes,y,
+shown to prevent or cure the disease.",,,1,not_applicable,n,
 av-0900,P3,,,,,,"Q: When was the claimed made?
-A: 10 April 20",,,4,irrelevant,n,
-av-1302,CLAIM,Germ scientists have confirmed that the ‘five-second rule’ for eating food off the floor is fairly accurate.,2020-01-30,,,,,Refuted,,,,,claude-draft
+A: 10 April 20",,,4,not_applicable,n,
+av-1302,CLAIM,Germ scientists have confirmed that the ‘five-second rule’ for eating food off the floor is fairly accurate.,2020-01-30,,,,,NEE,condition_mismatch,,,,
 av-1302,P1,,,webmd.com,https://web.archive.org/web/20200514064150/https://www.webmd.com/a-to-z-guides/features/5-second-rule-rules-sometimes-#1,,"Q: Has there been a scientific study into the ""5 second rule"" of dropping food on the ground and it being ok to eat for 5 seconds afterwards?
 A: yes t was the project of high school senior Jillian Clarke during a six-week internship in the food science and nutrition department at the University of Illinois at Urbana-Champaign. Meredith Agle, then a doctoral candidate, supervised the study.",,,2,not_applicable,n,
 av-1302,P2,,,webmd.com,https://web.archive.org/web/20200514064150/https://www.webmd.com/a-to-z-guides/features/5-second-rule-rules-sometimes-#1,,"Q: How was the experiment carried out?
@@ -309,25 +309,25 @@ Said Meredith Agle who supervised the experiment.",,,2,not_applicable,n,
 av-1302,P3,,,webmd.com,https://web.archive.org/web/20200514064150/https://www.webmd.com/a-to-z-guides/features/5-second-rule-rules-sometimes-#1,,"Q: What were the findings when run again?
 A: The results were the same.",,,2,not_applicable,n,
 av-1302,P4,,,webmd.com,https://web.archive.org/web/20200514064150/https://www.webmd.com/a-to-z-guides/features/5-second-rule-rules-sometimes-#1,,"Q: Was their a control element to the experiment?
-A: To control the study, cookies and gummi bears were placed on both rough and smooth sterile tiles covered with measured amounts of E. coli. ""We did see a transfer of germs before five seconds""  ""We were dealing with a large number of cells.""",,,2,refutes,y,
+A: To control the study, cookies and gummi bears were placed on both rough and smooth sterile tiles covered with measured amounts of E. coli. ""We did see a transfer of germs before five seconds""  ""We were dealing with a large number of cells.""",,,2,not_applicable,n,
 av-1302,P5,,,webmd.com,https://web.archive.org/web/20200514064150/https://www.webmd.com/a-to-z-guides/features/5-second-rule-rules-sometimes-#1,,"Q: Was there anything in the experiment which may have affected the end result?
 A: ""I think the floors were so clean, from a microbiological point of view, because floors are dry, and most pathogens like salmonella, listeria, or E. coli can't survive without moisture."" Agle Said.",,,2,not_applicable,n,
-av-0768,CLAIM,"The risk of death from COVID-19 is vastly less than the risk of death from driving your car home in the United States. There are about 36,000 automotive deaths per year, as compared to 36 so far this year [13 March 2020] for COVID-19.",2020-05-06,,,,,Refuted,comparison; multi_part,,,,claude-draft
+av-0768,CLAIM,"The risk of death from COVID-19 is vastly less than the risk of death from driving your car home in the United States. There are about 36,000 automotive deaths per year, as compared to 36 so far this year [13 March 2020] for COVID-19.",2020-05-06,,,,,Refuted,comparison; multi_part; quantity_mismatch; partial_support,,,,
 av-0768,P1,,,injuryfacts.nsc.org,https://web.archive.org/web/20201005040310mp_/https://injuryfacts.nsc.org/motor-vehicle/overview/preliminary-estimates/,,"Q: How many automotive deaths are predicted in the United States for 2020?
 A: 36,600
 
 The National Safety Council (NSC) estimate of total motor-vehicle deaths in the first six months of 2020 is 18,300.
 [Full year estimate = 18,300 x 2 = 36,600]",,,2,supports,n,
 av-0768,P2,,,ourworldindata.org,https://ourworldindata.org/covid-deaths?country=~USA,,"Q: How many people have died as a result of COVID-19 in the United States as of 13 March 2020?
-A: 43",,,1,supports,n,
+A: 43",,,2,refutes,y,
 av-0768,P3,,,nytimes.com,https://web.archive.org/web/20201001135335mp_/https://www.nytimes.com/2020/03/13/us/coronavirus-deaths-estimate.html,,"Q: In March 2020 how many people were health experts predicting would die as a result of COVID-19 in the United States?
-A: As many as 200,000 to 1.7 million people could die.",,,2,refutes,y,
+A: As many as 200,000 to 1.7 million people could die.",,,2,not_applicable,n,
 av-0768,P4,,,thinkglobalhealth.org,https://www.thinkglobalhealth.org/article/could-coronavirus-kill-million-americans,,"Q: In March 2020 how many people were health experts predicting would die as a result of COVID-19 in the United States?
 A: Best case scenario (0.1% fatality ratio): 327 people
 Worst case scenario (1% fatality ratio): 1.635 million people",,,2,not_applicable,n,
 av-0768,P5,,,axios.com,https://www.axios.com/congressional-physician-predicts-75-150-million-us-coronavirus-cases-fec69e77-1515-4fbc-8340-c53b65c22c53.html,,"Q: Does the U.S Congress predict how much of the U.S population will get Covid?
 A: one-third of the U.S,",,,2,not_applicable,n,
-av-2439,CLAIM,"America’s life expectancy has declined for the last three years in a row, the first time in a hundred years, because of surges in suicides and drug overdoses.",2019-03-22,,,,,Supported,multi_part,,,,claude-draft
+av-2439,CLAIM,"America’s life expectancy has declined for the last three years in a row, the first time in a hundred years, because of surges in suicides and drug overdoses.",2019-03-22,,,,,Refuted,multi_part; partial_support,,,,
 av-2439,P1,,,cdc.gov,https://www.cdc.gov/nchs/data/hestat/life-expectancy/life-expectancy-2018.htm,,"Q: What was the life expectancy in 2014, 2015, 2016 and 2017?
 A: 2014: 78.9 years
 
@@ -335,19 +335,19 @@ A: 2014: 78.9 years
 
 2016: 78.7 years
 
-2017: 78.6 years",,,1,not_applicable,n,
+2017: 78.6 years",,,1,refutes,y,
 av-2439,P2,,,cdc.gov,https://www.cdc.gov/flu/pandemic-resources/1918-pandemic-h1n1.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Ffeatures%2F1918-flu-pandemic%2Findex.html,,"Q: Is that the first time in a 100 years?
-A: That was the first time such a three-year stretch had occurred since the flu pandemic a century ago, the CDC said. So, he’s right about it being ""100 years"" since something similar happened.",,,1,supports,y,
+A: That was the first time such a three-year stretch had occurred since the flu pandemic a century ago, the CDC said. So, he’s right about it being ""100 years"" since something similar happened.",,,1,supports,n,
 av-2439,P3,,,cdc.gov,https://www.cdc.gov/nchs/data/hus/hus17.pdf,,"Q: What causes of death have caused the decline in life expectancy?
-A: A CDC report cited three causes of death that have contributed to the decline in life expectancy: drug overdoses and suicides, as Yang said, but also chronic liver disease. (The CDC said chronic liver disease may be caused by both biological and behavioral factors, including hepatitis C or hepatitis B infection and excessive alcohol consumption.)",,,1,supports,y,
-av-0702,CLAIM,No single Covid-19 research has been sponsored in Nigeria,2020-05-17,,,,,NEE,topical_distractor,,,,claude-draft
+A: A CDC report cited three causes of death that have contributed to the decline in life expectancy: drug overdoses and suicides, as Yang said, but also chronic liver disease. (The CDC said chronic liver disease may be caused by both biological and behavioral factors, including hepatitis C or hepatitis B infection and excessive alcohol consumption.)",,,1,supports,n,
+av-0702,CLAIM,No single Covid-19 research has been sponsored in Nigeria,2020-05-17,,,,,NEE,topical_distractor,,,,
 av-0702,P1,,,theconversation.com,https://theconversation.com/nigeria-relies-heavily-on-drug-imports-why-this-is-worrying-in-the-time-of-covid-19-134562,,"Q: Is there significant vaccine research in Nigeria?
 A: There is no significant research and development activity in the country.",,,2,not_applicable,n,
 av-0702,P2,,,theconversation.com,https://theconversation.com/nigeria-relies-heavily-on-drug-imports-why-this-is-worrying-in-the-time-of-covid-19-134562,,"Q: Is there significant vaccine research in Nigeria?
 A: Nigeria relies on imported active pharmaceutical ingredients as well as equipment used in drug manufacturing.",,,2,not_applicable,n,
 av-0702,P3,,,thelancet.com,https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2820%2930154-9/fulltext,,"Q: Have there been confirmed cases of COVID-19 in children?
 A: Yes There has been confirmed cases of COVID-19 in children.",,,1,irrelevant,n,
-av-1194,CLAIM,Japan issued a health advisory listing drinking water as a prevention method for COVID-19.,2020-02-28,,,,,Refuted,entity_version_mismatch,,,,claude-draft
+av-1194,CLAIM,Japan issued a health advisory listing drinking water as a prevention method for COVID-19.,2020-02-28,,,,,Refuted,entity_version_mismatch,,,,
 av-1194,P1,,,nhs.uk,https://www.nhs.uk/conditions/coronavirus-covid-19/how-to-avoid-catching-and-spreading-coronavirus-covid-19/,,"Q: What are the prevention methods for COVID-19?
 A: get vaccinated against COVID-19 – book vaccination appointments now
 
@@ -364,7 +364,7 @@ av-1194,P2,,,,,,"Q: Does drinking water prevent you from catching covid?
 A: While staying hydrated by drinking water is important for overall health, it does not prevent coronavirus infection.",,,4,not_applicable,n,
 av-1194,P3,,,mhlw.go.jp,https://web.archive.org/web/20210505160552/https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_00032.html,,"Q: Has Japan issued a health advisory listing drinking water as a prevention method for COVID-19?
 A: No The Japanese Ministry of Health, Labor, and Welfare has not listed drinking water as a prevention method for COVID-19.",,,1,refutes,y,
-av-0991,CLAIM,Taking Nigella Sativa (Kalonji) seeds with honey can prevent infection from Covid-19.,2020-03-29,,,,,NEE,condition_mismatch,,,,claude-draft
+av-0991,CLAIM,Taking Nigella Sativa (Kalonji) seeds with honey can prevent infection from Covid-19.,2020-03-29,,,,,NEE,entity_version_mismatch; condition_mismatch,,,,
 av-0991,P1,,,europepmc.org,https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC8479716&blobtype=pdf,,"Q: What anti-covid properties does Nigella Sativa have?
 A: COVID-19 pandemic has become a serious public
 health concern with high transmission rate affecting
@@ -380,17 +380,17 @@ stress produced during COVID-19 infection. These
 encouraging and supportive results provided an approach
 to further perform in vitro and in vivo research.",,,1,not_applicable,n,
 av-0991,P2,,,thecognate.com,https://thecognate.com/nigella-sativa-every-disease-has-a-cure-decelerating-the-covid-19-pandemic/,,"Q: Does there need to be more clinical trial of Nigella Sativa, before conclusions can be drawn?
-A: Future clinical trials conducted using TQ will unravel how exactly we can use it in the current COVID-19 pandemic state.",,,4,not_applicable,n,
+A: Future clinical trials conducted using TQ will unravel how exactly we can use it in the current COVID-19 pandemic state.",,,2,not_applicable,n,
 av-0991,P3,,,ncbi.nlm.nih.gov,https://web.archive.org/web/20201223063903/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3642442,,"Q: Can Kalonji Seeds In Combination With Honey Cure COVID-19?
 A: The seeds have a compound in them that can ""constrain"" Covid-19, but clinical trials need to be done before this evidence can be proven",,,1,not_applicable,n,
-av-0566,CLAIM,Vitamin B17 deficiency causes cancer.,2020-06-10,,,,,NEE,topical_distractor,,,,claude-draft
+av-0566,CLAIM,Vitamin B17 deficiency causes cancer.,2020-06-10,,,,,NEE,topical_distractor,,,,
 av-0566,P1,,,dspace.alquds.edu,https://dspace.alquds.edu/items/91627728-f818-4a12-9697-d0c4e642d2c6,,"Q: What can a Vitamin B17 deficiency cause on the body?
 A: A common theory suggests that cancer is caused by a deficiency in vitamin B17",,,2,not_applicable,n,
 av-0566,P2,,,wikidoc.org,https://www.wikidoc.org/index.php/B_vitamins,,"Q: What do proponents of vitamin B17 suggest it can help with?
 A: Vitamin B17 (Amygdalin, Nitrilosides, or laetrile) – A substance found in a number of seeds, sprouts, beans, tubers and grains. While toxic in large quantities, proponents claim that it is effective in cancer treatment and prevention",,,4,not_applicable,n,
 av-0566,P3,,,cebm.net,https://web.archive.org/web/20210419170802/https://www.cebm.net/covid-19/vitamin-d-a-rapid-review-of-the-evidence-for-treatment-or-prevention-in-covid-19/,,"Q: Is there evidence to suggest that vitamin D could prevent or treat COVID-19?
 A: We found no clinical evidence on vitamin D in COVID-19. There was no evidence related to vitamin D deficiency predisposing to COVID-19, nor were there studies of supplementation for preventing or treating COVID-19.",,,1,irrelevant,n,
-av-2256,CLAIM,People catching and spreading chickenpox have been vaccinated.,2019-04-19,,,,,NEE,partial_support; multi_part; topical_distractor,,,,claude-draft
+av-2256,CLAIM,People catching and spreading chickenpox have been vaccinated.,2019-04-19,,,,,NEE,multi_part; partial_support; topical_distractor,,,,
 av-2256,P1,,,cdc.gov,https://web.archive.org/web/20201111235210/https://www.cdc.gov/vaccines/vpd-vac/varicella/hcp-effective-duration.htm,,"Q: Can you catch chicken pox after vaccination?
 A: Yes A case-control study conducted from 1997 to 2003 showed that 1 dose of vaccine was 97% effective in the first year after vaccination and 86% effective in the second year. From the second to eighth year after vaccination, the vaccine effectiveness remained stable at 81 to 86%.",,,1,supports,n,
 av-2256,P2,,,cdc.gov,https://web.archive.org/web/20201016180700/https://www.cdc.gov/media/pressrel/r060629-b.htm,,"Q: After the vaccine for chickenpox rolled out did cases drop?
