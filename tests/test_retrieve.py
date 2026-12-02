@@ -31,4 +31,4 @@ def test_date_formats():
     assert _date("785 days ago", today=date(2026, 12, 2)) == "2024-10-08"
     assert _date("April 30, 2025") == "2025-04-30"
     assert _date("updated in 2023") == "2023"
-    assert _date("2 days ago") is None
+    assert _date("2 hours ago") is None and _date(None) is None
