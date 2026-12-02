@@ -1,14 +1,19 @@
 """RealityCheck demo: type a claim (or upload a screenshot); evidence is found on the web; S2 gives the verdict.
 
-pip install streamlit && streamlit run demo/app.py      (needs ANTHROPIC_API_KEY)
+Local:  python3.12 -m venv .venv && .venv/bin/pip install -r demo/requirements.txt
+        export ANTHROPIC_API_KEY=...   then   .venv/bin/streamlit run demo/app.py
 Optional: paste your own evidence instead of searching the web.
 """
 import base64
+import importlib.util
+import os
 import sys
 from pathlib import Path
 
 import streamlit as st
 
+# demo calls are cached outside the repo, so they never mix into the committed experiment cache
+os.environ.setdefault("RC_CACHE", str(Path.home() / ".cache" / "realitycheck-demo"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rc.retrieve import retrieve  # noqa: E402
 from rc.structured import S2_RULES, structured  # noqa: E402
@@ -17,6 +22,9 @@ MODEL = "claude-opus-5-5"
 # The demo turns on the whole-bundle read (off in the frozen, evaluated S2): web evidence for a comparison usually
 # comes split across pages (one height per page), and only reading the passages together can settle it.
 RULES = dict(S2_RULES, bundle_read=True)
+# Without torch (a light local install) skip the DeBERTa check of the claim split; on test-v2 it changed no label.
+HAS_TORCH = importlib.util.find_spec("torch") is not None
+RULES["decomp_check"] = HAS_TORCH
 COLOR = {"Supported": "green", "Refuted": "red", "Conflicting": "orange", "NEE": "gray"}
 NAME = {"Supported": "Supported", "Refuted": "Refuted", "Conflicting": "Conflicting evidence", "NEE": "Not enough evidence"}
 
