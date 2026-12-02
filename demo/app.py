@@ -1,6 +1,7 @@
-"""Thin demo layer: paste (or screenshot) a claim, paste evidence, get the S2 verdict.
+"""RealityCheck demo: type a claim (or upload a screenshot); evidence is found on the web; S2 gives the verdict.
 
-pip install streamlit && streamlit run demo/app.py
+pip install streamlit && streamlit run demo/app.py      (needs ANTHROPIC_API_KEY)
+Optional: paste your own evidence instead of searching the web.
 """
 import base64
 import sys
@@ -9,12 +10,15 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rc.retrieve import retrieve  # noqa: E402
 from rc.structured import s2  # noqa: E402
 
 MODEL = "claude-opus-5-5"
+COLOR = {"Supported": "green", "Refuted": "red", "Conflicting": "orange", "NEE": "gray"}
+NAME = {"Supported": "Supported", "Refuted": "Refuted", "Conflicting": "Conflicting evidence", "NEE": "Not enough evidence"}
 
 
-@st.cache_data
+@st.cache_data(show_spinner=False)
 def read_screenshot(data, media_type):
     import anthropic
 
@@ -29,6 +33,11 @@ def read_screenshot(data, media_type):
     return next(b.text for b in resp.content if b.type == "text").strip()
 
 
+@st.cache_data(show_spinner=False, ttl=3600)
+def find_evidence(claim):
+    return retrieve(claim)
+
+
 def parse_passages(raw):
     """Blocks separated by blank lines; first line of a block is 'source | url | date', the rest is the passage."""
     out = []
@@ -39,17 +48,55 @@ def parse_passages(raw):
     return out
 
 
+st.set_page_config(page_title="RealityCheck", page_icon="🔎")
 st.title("RealityCheck")
+st.caption("Type a claim or upload a screenshot. RealityCheck searches the web for evidence on both sides, "
+           "then checks what the evidence actually says.")
+
 shot = st.file_uploader("Screenshot of a post (optional)", type=["png", "jpg", "jpeg"])
-claim = st.text_input("Claim", value=read_screenshot(shot.getvalue(), shot.type) if shot else "")
-raw = st.text_area("Evidence: one block per passage; first line 'source | url | date', then the text; blank line between blocks",
-                   height=300)
-if st.button("Check") and claim and raw.strip():
-    with st.spinner("Checking the evidence..."):
-        out = s2({"id": "demo", "claim": claim, "claim_date": None, "passages": parse_passages(raw)},
+if shot:
+    with st.spinner("Reading the screenshot..."):
+        default = read_screenshot(shot.getvalue(), shot.type)
+else:
+    default = ""
+claim = st.text_input("Claim", value=default, placeholder="e.g. The iPhone 16 Pro Max lasts longer than the Galaxy S24 Ultra.")
+with st.expander("Use my own evidence instead of a web search"):
+    raw = st.text_area("One block per passage: first line 'source | url | date', then the text; blank line between blocks",
+                       height=200)
+
+if st.button("Check claim", type="primary", disabled=not claim.strip()):
+    report = ""
+    if raw.strip():
+        passages = parse_passages(raw)
+    else:
+        with st.spinner("Searching the web for evidence (about 30 to 60 seconds)..."):
+            try:
+                passages, report = find_evidence(claim.strip())
+            except Exception as e:
+                st.error(f"Search failed: {e}")
+                st.stop()
+    if not passages:
+        st.warning("No citable evidence was found for this claim, so RealityCheck cannot judge it (Not enough evidence).")
+        st.stop()
+    with st.spinner(f"Checking {len(passages)} passages..."):
+        out = s2({"id": "demo", "claim": claim.strip(), "claim_date": None, "passages": passages},
                  {"model": MODEL, "effort": "medium"})
-    st.header(f"{out['label']} (confidence {out['confidence']:.2f})")
-    st.write("Passages relied on:", ", ".join(out["cited"]) or "none")
-    st.code(out["rationale"])
-    st.table([{"passage": pid, "relation": rel, "source tier": out["trace"]["passages"][pid]["tier"]}
-              for pid, rel in out["trace"]["passage_relations"].items()])
+
+    label = out["label"]
+    st.markdown(f"## :{COLOR[label]}[{NAME[label]}]")
+    st.write(f"Confidence {out['confidence']:.2f}. Passages relied on: {', '.join(out['cited']) or 'none'}.")
+    with st.expander("How it decided"):
+        st.code(out["rationale"], language=None)
+
+    st.subheader("Evidence")
+    rel, tiers = out["trace"]["passage_relations"], out["trace"]["passages"]
+    for p in passages:
+        t = tiers[p["pid"]]["tier"]
+        head = f"**{p['pid']}** · {p['source'] or 'unknown source'} · tier {t}" + (f" · {p['date']}" if p.get("date") else "")
+        st.markdown(f"{head} · **{rel.get(p['pid'], '?')}**" + (f"  \n[{p['url']}]({p['url']})" if p.get("url") else ""))
+        st.markdown(f"> {p['text']}")
+    if report:
+        with st.expander("Search summary written while gathering evidence (not used for the verdict)"):
+            st.write(report)
+    st.caption("Tiers: 1 test lab, journal or agency; 2 reputable news or fact-checker; 3 the maker or an interested "
+               "party; 4 forum, social media or unknown. Web results change over time; this demo is not part of the evaluation.")
