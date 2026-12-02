@@ -29,10 +29,13 @@ def renumber(claim):
     return claim
 
 
-def distractors(claim, pool, k):
-    """k passages from other claims, most word-overlap with this claim first, re-labelled as gold irrelevant."""
+def distractors(claim, pool, k, cross_origin=False):
+    """k passages from other claims, most word-overlap with this claim first, re-labelled as gold irrelevant.
+    cross_origin: take them only from claims of another origin (averitec vs constructed). Within one origin the
+    'most overlapping' passage is often real evidence for the claim (another seed about the same phone)."""
     cw = words(claim["claim"])
-    cands = [p for other in pool if group(other) != group(claim) for p in other["passages"]]
+    keep = lambda o: group(o) != group(claim) and not (cross_origin and o.get("origin") == claim.get("origin"))
+    cands = [p for other in pool if keep(other) for p in other["passages"]]
     cands.sort(key=lambda p: -len(cw & words(p["text"])) / (len(cw | words(p["text"])) or 1))
     return [{**p, "relation": "irrelevant", "decisive": False} for p in cands[:k]]
 
@@ -46,11 +49,11 @@ def shuffle(claims, seed=0):
     return out
 
 
-def add_distractors(claims, k, seed=0):
+def add_distractors(claims, k, seed=0, cross_origin=False):
     rng = random.Random(seed)
     out = []
     for c in copy.deepcopy(claims):
-        c["passages"] = c["passages"] + distractors(c, claims, k)
+        c["passages"] = c["passages"] + distractors(c, claims, k, cross_origin)
         rng.shuffle(c["passages"])
         c["edge_cases"] = sorted(set(c.get("edge_cases", [])) | {"topical_distractor"})
         out.append(renumber(c))
@@ -79,10 +82,11 @@ def main(argv=None):
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--cross-origin", action="store_true", help="distract: draw only from claims of another origin")
     a = ap.parse_args(argv)
     claims = load_jsonl(a.data)
     out = {"shuffle": lambda: shuffle(claims, a.seed),
-           "distract": lambda: add_distractors(claims, a.k, a.seed),
+           "distract": lambda: add_distractors(claims, a.k, a.seed, a.cross_origin),
            "size": lambda: resize(claims, a.k, a.seed)}[a.kind]()
     save_jsonl(out, a.out)
     print(f"{a.kind}: {len(out)}/{len(claims)} claims -> {a.out}")

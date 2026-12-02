@@ -26,6 +26,15 @@ def test_distractors_skip_same_seed_and_are_irrelevant():
     assert "topical_distractor" in out[0]["edge_cases"]
 
 
+def test_cross_origin_distractors_come_from_the_other_origin():
+    mixed = [{**DATA[0], "origin": "constructed"}, {**claim("e", "phone battery life drain", ["refutes"]), "origin": "constructed"},
+             {**DATA[2], "origin": "averitec"}]
+    same = perturb.add_distractors(mixed, k=1)[0]["passages"]
+    cross = perturb.add_distractors(mixed, k=1, cross_origin=True)[0]["passages"]
+    assert any(p["text"].startswith("phone battery life drain") for p in same)  # closest, but same origin
+    assert any(p["text"].startswith("vaccine") for p in cross) and not any(p["text"].startswith("phone battery life drain") for p in cross)
+
+
 def test_resize_keeps_decisive():
     two = perturb.resize(DATA, 2)
     assert all(len(c["passages"]) == 2 for c in two)
