@@ -1,0 +1,11 @@
+claim_id,pid,field,a,b,final
+cx-s19-add_contra,CLAIM,edge_cases,"['condition_mismatch', 'conflict_mixed_tier', 'topical_distractor']","['condition_mismatch', 'topical_distractor']",
+cx-s19-add_contra,P2,relation,refutes,not_applicable,
+cx-s04-low_only,CLAIM,edge_cases,"['comparison', 'entity_version_mismatch', 'topical_distractor']","['comparison', 'low_reliability_only', 'topical_distractor']",
+cx-s04-low_only,P1,relation,not_applicable,supports,
+cx-s23-low_only,CLAIM,edge_cases,"['comparison', 'low_reliability_only', 'topical_distractor']","['comparison', 'quantity_mismatch', 'topical_distractor']",
+cx-s23-low_only,P1,relation,supports,not_applicable,
+cx-s09-remove_key,CLAIM,edge_cases,"['condition_mismatch', 'entity_version_mismatch', 'multi_part']","['condition_mismatch', 'entity_version_mismatch', 'multi_part', 'topical_distractor']",
+cx-s09-remove_key,P2,relation,not_applicable,irrelevant,
+cx-s09-base,CLAIM,edge_cases,"['condition_mismatch', 'entity_version_mismatch', 'multi_part', 'partial_support']","['condition_mismatch', 'entity_version_mismatch', 'multi_part', 'partial_support', 'topical_distractor']",
+cx-s09-base,P4,relation,not_applicable,irrelevant,
