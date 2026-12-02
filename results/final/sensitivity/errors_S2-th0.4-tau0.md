@@ -1,0 +1,234 @@
+# Errors: S2-th0.4-tau0
+
+## av-0328  gold=Supported  pred=NEE (0.81)  edge=topical_distractor
+
+**Claim:** Bonnie Henry issued advice about living with the threat of Covid-19.
+
+- [P1] gold not_applicable, tier 1: Q: Is Bonnie Henry qualified to give sound medical advice
+A: Yes Dr. Bonnie Henry, MD MPH FRCPC, Deputy Provincial Health Officer for the Province of British Columbia, and Associate Professor, UBC School of Population of Public Health, is a specialist in Public Health and Preventive Medicine and is 
+- [P2] gold supports, tier 2, decisive: Q: Has Bonnie Henry made any statements concerning the Covid-19 pandemic
+A: Yes An example is when she made a statement about the easing of restrictions imposed due to the pandemic
+- [P3] gold irrelevant, tier 2: Q: What percentage of world's Covid-19 cases are from USA?
+A: about 25%
+
+**Cited:** []  **Error:** None
+
+```
+SC1 "Bonnie Henry issued advice about living with the threat of Covid-19." -> NEE (0.81; S=0.00 R=0.00): P1 not_applicable (tier 2) [metric: The passage describes Henry's credentials and roles. It does not mention any advice she gave about living with the threat of Covid-19.]; P2 not_applicable (tier 2) [time: The passage covers a statement about easing restrictions, apparently from 2022 per the URL, not advice about living with the threat of Covid-19 around July 2020.]; P3 irrelevant (tier 2) [entity: The passage gives the US share of global Covid-19 cases. It does not mention Bonnie Henry or any advice she issued.]
+```
+
+## av-0336  gold=Supported  pred=Conflicting (0.55)  edge=multi_part
+
+**Claim:** South Africa has expertise in the development and trial of a range of vaccines.
+
+- [P1] gold supports, tier 1, decisive: Q: Has South Africa developed vaccines?
+A: But there is only one locally developed human vaccine, The vaccine, developed by a team mostly from UCT, aimed to protect people against a strain of HIV. .
+- [P2] gold supports, tier 1, decisive: Q: What other experience does South Africa have in vaccine development?
+A: They have developed a technology package for the manufacture of Haemophilus influenzae type b (Hib) conjugate vaccine, and the institute is currently developing a vaccine against group b strep, or GBS. This bacterium is usual
+- [P3] gold supports, tier 1, decisive: Q: Is South African president Ramaphosa correct about country’s ability to make vaccines?
+A: South Africa has a history of producing human vaccines, though since the early 2000s it has not manufactured vaccines start to finish, largely due to cost.
+The country has the expertise to develop vaccines, 
+
+**Cited:** ['P1', 'P2', 'P3']  **Error:** None
+
+```
+SC1 "South Africa has expertise in the development of a range of vaccines." -> Conflicting (0.55; S=0.92 R=0.55): P1 refutes (tier 1); P2 supports (tier 1); P3 supports (tier 1)
+SC2 "South Africa has expertise in the trial of a range of vaccines." -> Supported (0.75; S=0.75 R=0.00): P1 irrelevant (tier 1) [metric: The passage discusses vaccine development, not expertise in vaccine trials.]; P2 not_applicable (tier 1) [metric: The passage counts clinical trials in general and does not say they are vaccine trials or speak to expertise in vaccine trials specifically.]; P3 supports (tier 1)
+```
+
+## av-0622  gold=NEE  pred=Supported (0.40)  edge=multi_part,partial_support,topical_distractor
+
+**Claim:** A German Shephard dog in New York state, USA was the first domesticated dog in the United States to test positive for Covid-19 infection.
+
+- [P1] gold not_applicable, tier 2: Q: Can animals catch COVID-19?
+A: Yes Recent reports of SARS-CoV-2 infecting creatures such as monkeys, dogs, ferrets, domestic cats and even a tiger have raised the possibility that the pathogen could plague other species—including, perhaps, ones already imperiled by other, non-infectious threats.
+- [P2] gold supports, tier 2: Q: Did a dog test positive for COVID-19?
+A: Yes The Department of Agriculture’s (USDA) National Veterinary Services Laboratories confirmed earlier this week that a case of COVID-19 has infected a German shepherd in New York.
+
+The dog was tested after it displayed signs of a respiratory infection. Ad
+- [P3] gold irrelevant, tier 4: Q: How many deaths has there been from Covid-19 in United States?
+A: 572,200
+
+**Cited:** ['P2']  **Error:** None
+
+```
+SC1 "A German Shepherd dog in New York state, USA was the first domesticated dog in the United States to test positive for Covid-19 infection." -> Supported (0.40; S=0.40 R=0.00): P1 not_applicable (tier 2) [entity: The passage mentions dog infections generally but not a German Shepherd in New York or which dog was first in the US.]; P2 supports (tier 2); P3 irrelevant (tier 4) [entity: The passage reports US human Covid-19 deaths and says nothing about dogs or a German Shepherd testing positive.]
+```
+
+## av-2439  gold=Refuted  pred=Conflicting (0.60)  edge=multi_part,partial_support
+
+**Claim:** America’s life expectancy has declined for the last three years in a row, the first time in a hundred years, because of surges in suicides and drug overdoses.
+
+- [P1] gold refutes, tier 1, decisive: Q: What was the life expectancy in 2014, 2015, 2016 and 2017?
+A: 2014: 78.9 years
+
+2015: 78.7 years
+
+2016: 78.7 years
+
+2017: 78.6 years
+- [P2] gold supports, tier 1: Q: Is that the first time in a 100 years?
+A: That was the first time such a three-year stretch had occurred since the flu pandemic a century ago, the CDC said. So, he’s right about it being "100 years" since something similar happened.
+- [P3] gold supports, tier 1: Q: What causes of death have caused the decline in life expectancy?
+A: A CDC report cited three causes of death that have contributed to the decline in life expectancy: drug overdoses and suicides, as Yang said, but also chronic liver disease. (The CDC said chronic liver disease may be caused by bot
+
+**Cited:** ['P1', 'P2']  **Error:** None
+
+```
+SC1 "US life expectancy has declined for three years in a row." -> Conflicting (0.60; S=0.60 R=0.60): P1 refutes (tier 1); P2 supports (tier 1); P3 not_applicable (tier 1)
+SC2 "This is the first three-year consecutive decline in US life expectancy in a hundred years." -> Conflicting (0.45; S=0.80 R=0.45): P1 refutes (tier 1); P2 supports (tier 1); P3 irrelevant (tier 1) [other: The passage says nothing about how this decline compares historically or about a hundred-year span.]
+SC3 "The decline in US life expectancy is caused by surges in suicides." -> Supported (0.75; S=0.75 R=0.00): P1 irrelevant (tier 1) [metric: The passage gives only life expectancy values and says nothing about causes such as suicides.]; P2 irrelevant (tier 1) [other: Passage does not discuss the causes of the decline.]; P3 supports (tier 1)
+SC4 "The decline in US life expectancy is caused by surges in drug overdoses." -> Supported (0.75; S=0.75 R=0.00): P1 irrelevant (tier 1) [metric: The passage gives only life expectancy values and says nothing about causes such as drug overdoses.]; P2 irrelevant (tier 1) [other: Passage does not discuss drug overdoses.]; P3 supports (tier 1)
+```
+
+## av-0733  gold=Refuted  pred=Supported (0.85)  edge=quantity_mismatch,topical_distractor
+
+**Claim:** New Coronavirus antibody tests by Swiss pharmaceutical company Roche are 100% accurate.
+
+- [P1] gold not_applicable, tier 1: Q: What is the Roche test?
+A: Elecsys Anti-SARS-CoV-2 serology assay is intended for the detection of IgM and IgG
+antibodies to SARS-CoV-2 in human serum and plasma.
+- [P2] gold refutes, tier 1, decisive: Q: Were the results 100% accurate?
+A: No. In conclusion, the Elecsys Anti-SARS-CoV-2 assay gave a specificity of 100% (95%CI
+99.1-100) in this evaluation; the manufacturer reported a specificity of 99.81% (95%CI
+99.65-99.91).
+In this evaluation, the overall sensitivity of the Elecsys Anti-SARS-CoV-2
+- [P3] gold irrelevant, tier 1: Q: What Is COVID-19?
+A: COVID-19 is a new strain of coronavirus
+
+**Cited:** ['P2']  **Error:** None
+
+```
+SC1 "Roche's new coronavirus antibody tests are 100% accurate." -> Supported (0.85; S=0.85 R=0.00): P1 not_applicable (tier 1) [metric: The passage only describes what the test is meant to detect. It reports no accuracy, sensitivity or specificity figures.]; P2 supports (tier 1, numbers match); P3 irrelevant (tier 1) [entity: The passage only defines COVID-19. It does not mention Roche or antibody test accuracy.]
+```
+
+## av-0729  gold=NEE  pred=Refuted (0.48)  edge=condition_mismatch,multi_part,topical_distractor
+
+**Claim:** Chinese are not taking any medicine or vaccine of coronavirus and are treating themselves at their homes with heat. They take hot steam, do hot gargles, and have hot tea four times a day each. This kills the virus in 4 days and they are free of coronavirus on 5th day.
+
+- [P1] gold not_applicable, tier 1: Q: What is the WHO recommendation for other forms of medication for COVID-19
+A: WHO does not recommend self-medication with any medicines, including antibiotics, as a prevention or cure for COVID-19
+- [P2] gold not_applicable, tier 2: Q: Has steam or drinking hot water been known to cure the coronavirus
+A: “It is very simply not true that you can prevent viral infection by drinking water, if for no other reason than the main method of transmission for coronavirus appears to be droplets landing on surfaces, not virus stuck in your
+- [P3] gold irrelevant, tier 4: Q: Have any medical personnel commented on the claim?
+A: The Chief Quality Officer and Chief of Infectious Diseases from the University of Maryland, Dr Faheem Younus tweeted
+
+Most young patients with Coronavirus will be able to hold their breaths for much longer than 10 seconds. And many elderly wit
+
+**Cited:** ['P2']  **Error:** None
+
+```
+SC1 "Chinese people are not taking any medicine or vaccine for coronavirus and are treating themselves at home with heat." -> NEE (0.87; S=0.00 R=0.00): P1 irrelevant (tier 1) [other: The passage says nothing about what Chinese people are doing to treat coronavirus.]; P2 irrelevant (tier 2) [entity: The passage does not discuss what Chinese people are doing to treat coronavirus.]; P3 irrelevant (tier 4) [other: The passage is about a breath-holding self-test, not about Chinese people's medicine use or home heat treatment.]
+SC2 "Chinese people treat coronavirus at home by taking hot steam, hot gargles and hot tea four times a day each." -> NEE (0.87; S=0.00 R=0.00): P1 irrelevant (tier 1) [other: The passage does not describe any Chinese home treatment regimen.]; P2 irrelevant (tier 2) [entity: The passage does not describe any Chinese home treatment regimen.]; P3 irrelevant (tier 4) [other: The passage does not discuss the steam, gargle or tea regimen.]
+SC3 "Taking hot steam, hot gargles and hot tea four times a day each kills the coronavirus in 4 days." -> Refuted (0.48; S=0.00 R=0.48): P1 not_applicable (tier 1) [entity: The passage addresses self-medication with medicines in general, not heat remedies such as steam, gargles or tea, and gives no evidence on whether they kill the virus.]; P2 refutes (tier 2); P3 irrelevant (tier 4) [other: The passage does not address whether heat kills the virus.]
+SC4 "People following the heat regimen of hot steam, hot gargles and hot tea four times a day each are free of coronavirus on the 5th day." -> Refuted (0.44; S=0.00 R=0.44): P1 not_applicable (tier 1) [entity: The passage covers self-medication in general, not the heat regimen, and says nothing about recovery by day 5.]; P2 refutes (tier 2); P3 irrelevant (tier 4) [other: The passage does not address recovery after a heat regimen.]
+```
+
+## av-0511  gold=NEE  pred=Refuted (0.44)  edge=-
+
+**Claim:** Myanmar citizens to get free phone internet.
+
+- [P1] gold not_applicable, tier 2: Q: What kind of satellite is being built by Myanmar
+A: An earth observation satellite
+- [P2] gold not_applicable, tier 2: Q: Is the satellite supposed to also deliver free internet access to the people of Myanmar
+A: No It will be used to raise productivity in agriculture, as well as to prevent and reduce damage from disasters and monitor environmental pollution
+- [P3] gold not_applicable, tier 4: Q: What was the reason the claim says Myanmar citizens are to get free phone internet?
+A: Myanmar citizens to get free phone internet when  its own satellite using Japan’s technology is launched.
+- [P4] gold not_applicable, tier 4: Q: Was Myanmar launching a satellite at the time of the claim (2020)
+A: Yes Myanmar Aerospace Engineering University, was launching what it called a 'micro satellite'
+- [P5] gold not_applicable, tier 4: Q: Was the satellite going to provide free mobile internet to myanmar citizens?
+A: No it will only give images, its not a communication satellite.
+
+**Cited:** ['P2', 'P5']  **Error:** None
+
+```
+SC1 "Myanmar citizens will get free phone internet." -> Refuted (0.44; S=0.12 R=0.56): P1 irrelevant (tier 2) [metric: The passage is about Myanmar's earth observation satellite, not about the cost of mobile internet for citizens.]; P2 refutes (tier 2); P3 supports (tier 4); P4 irrelevant (tier 4) [metric: The passage concerns a micro-satellite launch by a university. It says nothing about the cost of phone internet for citizens.]; P5 refutes (tier 4)
+```
+
+## av-0275  gold=Refuted  pred=Conflicting (0.40)  edge=condition_mismatch
+
+**Claim:** A study finds a diet heavy with kimchi—spiced fermented cabbage and other vegetables—helps lower South Korea's COVID-19 fatalities.
+
+- [P1] gold not_applicable, tier 2: Q: Has there been a study on the consumption of fermented vegetables and COVID-19 mortality?
+A: Yes A study titled 'Association between consumption of fermented vegetables and COVID-19 mortality at a country level in Europe'
+- [P2] gold refutes, tier 2, decisive: Q: Is Korea mentioned in the study on the consumption of fermented vegetables and COVID-19 mortality report?
+A: No The study is focused in Europe.
+- [P3] gold refutes, tier 2, decisive: Q: Could the study be extrapolated to Korea?
+A: No Our study was restricted to European countries, so its results cannot be extrapolated to other regions
+- [P4] gold not_applicable, tier 2: Q: Could the study be extrapolated to Korea?
+A: However, other regions with low COVID-19 mortality also exhibit a large consumption of fermented foods.
+In Asia, fermented vegetables are highly consumed (31-34).
+- [P5] gold not_applicable, tier 2: Q: Can this study be relied upon?
+A: No This article is a preprint and has not been peer-reviewed [what does this mean?]. It reports new medical research that has yet to be evaluated and so should not be used to guide clinical practice.
+
+**Cited:** ['P2', 'P3', 'P4']  **Error:** None
+
+```
+SC1 "A study finds that a diet heavy in kimchi (spiced fermented cabbage and other vegetables) helps lower COVID-19 fatalities in South Korea." -> Conflicting (0.40; S=0.40 R=0.58): P1 not_applicable (tier 2) [entity: The passage concerns fermented vegetables in general across European countries, not a kimchi-heavy diet in South Korea. It also reports no direction or size of effect.]; P2 refutes (tier 2); P3 refutes (tier 2); P4 supports (tier 2); P5 irrelevant (tier 2) [other: The passage is only a generic preprint disclaimer. It reports no findings about kimchi, diet or COVID-19 fatalities.]
+```
+
+## av-0979  gold=Supported  pred=Conflicting (0.58)  edge=condition_mismatch
+
+**Claim:** COVID-19 virus could be spread from shoes.
+
+- [P1] gold not_applicable, tier 1: Q: How is COVID-19 primarily spread?
+A: The
+disease can spread from person to person through small droplets from
+the nose or mouth which are spread when a person with COVID-19
+coughs or exhales. These droplets land on objects and surfaces around
+the person. Other people then catch COVID-19 by touchi
+- [P2] gold not_applicable, tier 2: Q: Can clothing, like shoes, transmit COVID-19?
+A: No Unless someone is coughing on you, or your clothing is in contact with a high-contact surface, it’s not so likely that the virus would remain on your clothes
+- [P3] gold supports, tier 2, decisive: Q: Can clothing, like shoes, transmit COVID-19?
+A: Yes If you work in a high risk environment, like at a hospital, and people are coughing on you, then clothing and shoes could transmit the virus.
+
+**Cited:** ['P2', 'P3']  **Error:** None
+
+```
+SC1 "The COVID-19 virus could be spread from shoes." -> Conflicting (0.58; S=0.60 R=0.58): P1 not_applicable (tier 1) [condition: The passage describes general surface/object transmission but does not mention shoes specifically.]; P2 refutes (tier 2); P3 supports (tier 2)
+```
+
+## av-0566  gold=NEE  pred=Supported (0.40)  edge=topical_distractor
+
+**Claim:** Vitamin B17 deficiency causes cancer.
+
+- [P1] gold not_applicable, tier 2: Q: What can a Vitamin B17 deficiency cause on the body?
+A: A common theory suggests that cancer is caused by a deficiency in vitamin B17
+- [P2] gold not_applicable, tier 4: Q: What do proponents of vitamin B17 suggest it can help with?
+A: Vitamin B17 (Amygdalin, Nitrilosides, or laetrile) – A substance found in a number of seeds, sprouts, beans, tubers and grains. While toxic in large quantities, proponents claim that it is effective in cancer treatment and prevention
+- [P3] gold irrelevant, tier 1: Q: Is there evidence to suggest that vitamin D could prevent or treat COVID-19?
+A: We found no clinical evidence on vitamin D in COVID-19. There was no evidence related to vitamin D deficiency predisposing to COVID-19, nor were there studies of supplementation for preventing or treating COVID-19.
+
+**Cited:** ['P1']  **Error:** None
+
+```
+SC1 "Vitamin B17 deficiency causes cancer." -> Supported (0.40; S=0.40 R=0.00): P1 supports (tier 2); P2 not_applicable (tier 4) [metric: The passage only reports proponents' claims that B17 treats or prevents cancer. It says nothing about B17 deficiency causing cancer.]; P3 irrelevant (tier 1) [entity: Passage is about vitamin D and COVID-19, not vitamin B17 deficiency and cancer.]
+```
+
+## cx-s05-add_contra  gold=Conflicting  pred=Refuted (0.82)  edge=comparison,conflict_equal_tier,topical_distractor
+
+**Claim:** The iPhone 16 Pro Max has longer battery life than the Galaxy S24 Ultra.
+
+- [P1] gold supports, tier 2, decisive: ... which involves surfing the web over 5G at 150 nits of screen brightness. ... the iPhone 16 Pro Max lasted 18 hours and 6 minutes ... last year's iPhone 15 Pro Max only ran for 14 hours and 2 minutes ... at 14:07, the iPhone 16 Pro ... it still saw a very healthy improvement over last year's 10:2
+- [P2] gold refutes, tier 1, decisive: ... recreated real-life usage including popular apps, social media, YouTube, Slack, and more. ... Samsung Galaxy S24 Ultra: 12 hours 31 minutes ... iPhone 16 Pro Max: 11 hours 22 minutes ... Clearly, the Samsung S24 Ultra benefitted from its 5,000 mAh battery
+- [P3] gold irrelevant, tier 1: Cinebench R23 / Multi Core: MacBook Air 13 M3 10C GPU | 10074 Points; MacBook Air M2 10C GPU | 8517 Points -15% ... Compared to the old M2 SoC, its performance is now around 20 % higher on average.
+
+**Cited:** ['P2']  **Error:** None
+
+```
+SC1 "The iPhone 16 Pro Max has longer battery life than the Galaxy S24 Ultra." -> Refuted (0.82; S=0.00 R=0.82): P1 supports (tier 2); P2 refutes (tier 1); P3 irrelevant (tier 1) [entity: The passage covers MacBook Air M3 CPU performance. It says nothing about iPhone 16 Pro Max or Galaxy S24 Ultra battery life.]
+```
+
+## cx-s11-remove_key  gold=NEE  pred=Refuted (0.60)  edge=comparison,condition_mismatch,topical_distractor
+
+**Claim:** In web-browsing tests, the Galaxy S24 Ultra lasts twice as long as the Galaxy S23 Ultra.
+
+- [P1] gold not_applicable, tier 1: ... only scored 130 points in DxOMark's detailed battery analysis, 12 points less than its predecessor. ... the battery of the Galaxy S24 Ultra runs out after just 07:45 hours instead of the more-than-15 hours ... Even when using the GPS module, the runtime is shorter than its predecessor.
+- [P2] gold not_applicable, tier 1: Battery capacity: 5000 mAh ... Moderate Usage ... 67h ... Very good autonomy at nearly 67 hours in moderate use
+- [P3] gold irrelevant, tier 2: ... 3.5 hours of screen on time and going to bed with 21%. ... The day finished with 5.5 hours of screen on time ... I had 10% battery in the evening
+
+**Cited:** ['P1']  **Error:** None
+
+```
+SC1 "In web-browsing tests, the Galaxy S24 Ultra's battery lasts twice as long as the Galaxy S23 Ultra's." -> Refuted (0.60; S=0.00 R=0.60): P1 refutes (tier 1, numbers contradicts); P2 not_applicable (tier 1) [entity: The passage reports only on the S23 Ultra's autonomy under moderate use. It gives no S24 Ultra figure, no comparison between the two phones and no web-browsing result.]; P3 irrelevant (tier 2) [entity: Passage reports anecdotal Pixel 9 Pro battery usage, not the Galaxy S24 Ultra vs S23 Ultra web-browsing tests.]
+```
