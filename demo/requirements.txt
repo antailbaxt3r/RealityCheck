@@ -1,3 +1,0 @@
-# Light local install for the demo. Add torch and transformers to also run the DeBERTa split check.
-anthropic>=2.10
-streamlit

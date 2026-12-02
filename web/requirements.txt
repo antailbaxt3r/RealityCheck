@@ -1,0 +1,4 @@
+# Light local install for the web app. Add torch and transformers to also run the DeBERTa split check.
+anthropic>=2.10
+fastapi
+uvicorn

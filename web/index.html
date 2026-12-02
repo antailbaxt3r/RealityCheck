@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealityCheck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* One font family, six sizes. Every size on the page comes from this scale. */
+  :root {
+    --fs-xs: 13px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 18px; --fs-xl: 24px; --fs-2xl: 32px;
+    --radius: 18px; --radius-sm: 12px;
+    --bg: #faf7f2; --surface: #ffffff; --surface-2: #f4efe7; --text: #2a2833; --muted: #6f6a78;
+    --border: #ebe4d8; --accent: #6c5ce7; --accent-soft: #efecfd; --accent-text: #ffffff;
+    --shadow: 0 1px 2px rgba(60, 45, 20, .04), 0 8px 24px rgba(60, 45, 20, .06);
+    --sup: #23966a; --sup-bg: #e5f5ec; --ref: #d4524f; --ref-bg: #fdeceb;
+    --con: #c47d0e; --con-bg: #fdf3df; --nee: #6b7280; --nee-bg: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16151b; --surface: #211f28; --surface-2: #2a2733; --text: #eeecf3; --muted: #a39fae;
+      --border: #34303f; --accent: #9b8cff; --accent-soft: #2d2848; --accent-text: #16151b;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      --sup: #5fd4a0; --sup-bg: #1c3329; --ref: #ff8a85; --ref-bg: #3a2122;
+      --con: #f2b85a; --con-bg: #3a2e18; --nee: #b3b8c2; --nee-bg: #2a2d34;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 var(--fs-md)/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1, h2, h3, p { margin: 0; }
+  button, input, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+
+  /* header */
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-text);
+          display: grid; place-items: center; }
+  .brand h1 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -.01em; }
+  .tagline { margin-top: 12px; color: var(--muted); font-size: var(--fs-md); }
+
+  /* cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+          box-shadow: var(--shadow); padding: 24px; margin-top: 24px; }
+  .label { display: block; font-size: var(--fs-sm); font-weight: 600; margin-bottom: 8px; }
+  textarea { width: 100%; resize: vertical; min-height: 88px; padding: 14px 16px; border-radius: var(--radius-sm);
+             border: 1.5px solid var(--border); background: var(--bg); font-size: var(--fs-lg); line-height: 1.5; }
+  textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  textarea.small { font-size: var(--fs-sm); min-height: 140px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .spacer { flex: 1; }
+
+  .btn { border: 0; border-radius: 999px; padding: 10px 18px; font-size: var(--fs-sm); font-weight: 600;
+         cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .1s, background .15s; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--accent); color: var(--accent-text); padding: 12px 24px; font-size: var(--fs-md); }
+  .btn-primary:disabled { opacity: .55; cursor: default; }
+  .btn-ghost { background: var(--surface-2); }
+  .btn-ghost:hover, .btn-ghost[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+
+  .examples { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .examples span { font-size: var(--fs-sm); color: var(--muted); }
+  .chip-btn { border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 6px 14px;
+              font-size: var(--fs-sm); cursor: pointer; }
+  .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .hint { font-size: var(--fs-xs); color: var(--muted); margin-top: 8px; }
+
+  /* progress */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps li { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: var(--fs-md); }
+  .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); display: grid; place-items: center; flex: none; }
+  .steps li.active { color: var(--text); font-weight: 600; }
+  .steps li.active .dot { border-color: var(--accent); border-top-color: transparent; animation: spin .9s linear infinite; }
+  .steps li.done .dot { background: var(--sup); border-color: var(--sup); color: var(--surface); }
+  .elapsed { margin-top: 16px; font-size: var(--fs-sm); color: var(--muted); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* verdict */
+  .verdict { border: 0; padding: 28px; }
+  .verdict[data-l="Supported"] { background: var(--sup-bg); --v: var(--sup); }
+  .verdict[data-l="Refuted"] { background: var(--ref-bg); --v: var(--ref); }
+  .verdict[data-l="Conflicting"] { background: var(--con-bg); --v: var(--con); }
+  .verdict[data-l="NEE"] { background: var(--nee-bg); --v: var(--nee); }
+  .verdict .claim { font-size: var(--fs-sm); color: var(--muted); }
+  .verdict-head { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .v-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--v); color: var(--surface);
+            display: grid; place-items: center; flex: none; }
+  .verdict h2 { font-size: var(--fs-2xl); font-weight: 700; color: var(--v); line-height: 1.2; }
+  .verdict .headline { font-size: var(--fs-lg); margin-top: 4px; }
+  .meter { margin-top: 20px; display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); color: var(--muted); }
+  .bar { flex: 1; max-width: 240px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--v) 18%, transparent); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--v); border-radius: 999px; }
+  .summary { margin-top: 16px; font-size: var(--fs-md); }
+
+  h3 { font-size: var(--fs-lg); font-weight: 700; margin: 32px 0 12px; }
+  .parts { display: grid; gap: 10px; }
+  .part { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border);
+          border-radius: var(--radius-sm); padding: 14px 16px; font-size: var(--fs-md); }
+  .part .sub { font-size: var(--fs-sm); color: var(--muted); margin-top: 2px; }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px;
+          font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
+  .p-Supported, .p-supports { background: var(--sup-bg); color: var(--sup); }
+  .p-Refuted, .p-refutes { background: var(--ref-bg); color: var(--ref); }
+  .p-Conflicting { background: var(--con-bg); color: var(--con); }
+  .p-NEE, .p-not_applicable, .p-irrelevant, .p-tier { background: var(--surface-2); color: var(--muted); }
+
+  /* evidence */
+  .ev { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .ev + .ev { margin-top: 12px; }
+  .ev.unused { opacity: .8; }
+  .ev-head { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700;
+            font-size: var(--fs-md); color: #fff; flex: none; text-transform: uppercase; }
+  .src { font-weight: 600; font-size: var(--fs-md); }
+  .meta { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+  blockquote { margin: 14px 0 0; padding-left: 14px; border-left: 3px solid var(--border); font-size: var(--fs-md);
+               display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+  blockquote.open { -webkit-line-clamp: unset; }
+  .ev-foot { display: flex; gap: 16px; align-items: center; margin-top: 10px; font-size: var(--fs-sm); flex-wrap: wrap; }
+  .linkish { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: var(--fs-sm); }
+  .note { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+
+  details { margin-top: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; font-size: var(--fs-md); }
+  details h4 { font-size: var(--fs-sm); font-weight: 700; margin: 20px 0 8px; }
+  details pre { white-space: pre-wrap; font: 400 var(--fs-xs)/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+                background: var(--surface-2); padding: 12px 14px; border-radius: var(--radius-sm); margin: 0; }
+  details p, details li { font-size: var(--fs-sm); color: var(--muted); }
+  details ul { margin: 0; padding-left: 18px; }
+
+  .error { background: var(--ref-bg); color: var(--ref); border-radius: var(--radius-sm); padding: 14px 16px;
+           font-size: var(--fs-sm); margin-top: 16px; }
+  footer { margin-top: 40px; font-size: var(--fs-xs); color: var(--muted); text-align: center; }
+  @media (max-width: 560px) {
+    main { padding-top: 28px; }
+    .card { padding: 18px; }
+    .verdict h2 { font-size: var(--fs-xl); }
+    .pills { margin-left: 0; justify-content: flex-start; width: 100%; }
+    .ev-head { flex-wrap: wrap; }
+    .spacer { display: none; }
+    .btn-primary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="m8 11 2 2 4-4"/></svg>
+      </div>
+      <h1>RealityCheck</h1>
+    </div>
+    <p class="tagline">Paste a claim. We search the web for evidence on both sides and check what it really says.</p>
+  </header>
+
+  <section class="card" aria-label="Claim">
+    <label class="label" for="claim">Claim</label>
+    <textarea id="claim" rows="2" placeholder="e.g. Kobe Bryant is taller than Jason Derulo"></textarea>
+    <div id="own" hidden>
+      <label class="label" for="evidence" style="margin-top:16px">Your evidence</label>
+      <textarea id="evidence" class="small" placeholder="One block per passage. First line: source | url | date, then the text. Leave a blank line between passages."></textarea>
+      <p class="hint">When this box has text, we skip the web search and use only your passages.</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" id="shotBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.2"/></svg>
+        Screenshot
+      </button>
+      <input type="file" id="shot" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      <button class="btn btn-ghost" id="ownBtn" type="button" aria-pressed="false">Use my own evidence</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" id="go" type="button">Check claim</button>
+    </div>
+    <div class="examples" id="examples"><span>Try:</span></div>
+    <div class="error" id="err" hidden></div>
+  </section>
+
+  <section class="card" id="progress" hidden aria-live="polite">
+    <ol class="steps">
+      <li data-s="searching"><span class="dot"></span>Searching the web for evidence</li>
+      <li data-s="checking"><span class="dot"></span>Reading each source and weighing the evidence</li>
+    </ol>
+    <p class="elapsed" id="elapsed"></p>
+  </section>
+
+  <section id="result" hidden aria-live="polite"></section>
+
+  <footer>RealityCheck · a course project demo. Web results change over time; always open the sources.</footer>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const NAME = { Supported: "Supported", Refuted: "Refuted", Conflicting: "Conflicting evidence", NEE: "Not enough evidence" };
+const HEADLINE = {
+  Supported: "The evidence backs this claim.",
+  Refuted: "The evidence contradicts this claim.",
+  Conflicting: "Reliable sources disagree about this claim.",
+  NEE: "The evidence found doesn't settle this claim.",
+};
+const REL = { supports: "Supports", refutes: "Contradicts", not_applicable: "Doesn't apply", irrelevant: "Off-topic" };
+const ICON = {
+  Supported: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  Refuted: '<path d="M7 7l10 10M17 7 7 17"/>',
+  Conflicting: '<path d="M12 7v6M12 17h.01"/>',
+  NEE: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/>',
+};
+const EXAMPLES = [
+  "Kobe Bryant is taller than Jason Derulo",
+  "Drinking coffee every day lowers the risk of type 2 diabetes",
+  "The iPhone 16 Pro Max lasts longer than the Galaxy S24 Ultra on a single charge",
+];
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML.replace(/"/g, "&quot;"); }
+function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+function icon(label, size = 26) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[label]}</svg>`;
+}
+function hue(s) { let h = 0; for (const c of s || "?") h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+function showError(msg) { const e = $("#err"); e.textContent = msg; e.hidden = !msg; }
+
+for (const ex of EXAMPLES) {
+  const b = document.createElement("button");
+  b.className = "chip-btn"; b.type = "button"; b.textContent = ex;
+  b.onclick = () => { $("#claim").value = ex; check(); };
+  $("#examples").append(b);
+}
+
+$("#ownBtn").onclick = () => {
+  const open = $("#own").hidden;
+  $("#own").hidden = !open;
+  $("#ownBtn").setAttribute("aria-pressed", String(open));
+};
+$("#shotBtn").onclick = () => $("#shot").click();
+$("#shot").onchange = async () => {
+  const f = $("#shot").files[0];
+  if (!f) return;
+  showError("");
+  $("#claim").value = "Reading the screenshot…";
+  const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); });
+  try {
+    const r = await fetch("/api/screenshot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: data }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "Could not read the screenshot.");
+    $("#claim").value = j.claim;
+  } catch (e) { $("#claim").value = ""; showError(e.message); }
+  $("#shot").value = "";
+};
+$("#claim").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); check(); } });
+$("#go").onclick = check;
+// shareable links: /#claim=... fills in the claim and checks it
+if (location.hash.startsWith("#claim=")) { $("#claim").value = decodeURIComponent(location.hash.slice(7)); check(); }
+
+async function check() {
+  const claim = $("#claim").value.trim();
+  if (!claim) { showError("Type a claim or upload a screenshot first."); return; }
+  const evidence = $("#own").hidden ? "" : $("#evidence").value;
+  showError("");
+  $("#go").disabled = true;
+  $("#result").hidden = true;
+  setStage(evidence.trim() ? "checking" : "searching", 0);
+  $("#progress").hidden = false;
+  try {
+    const r = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ claim, evidence }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "The check could not start.");
+    await poll(j.id);
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    $("#go").disabled = false;
+    $("#progress").hidden = true;
+  }
+}
+
+function setStage(stage, elapsed) {
+  const order = ["searching", "checking"];
+  for (const li of document.querySelectorAll(".steps li")) {
+    const i = order.indexOf(li.dataset.s), cur = order.indexOf(stage);
+    li.className = i < cur ? "done" : i === cur ? "active" : "";
+    li.querySelector(".dot").innerHTML = i < cur ? icon("Supported", 14) : "";
+  }
+  $("#elapsed").textContent = `${elapsed}s · a check usually takes 30 to 60 seconds`;
+}
+
+async function poll(id) {
+  for (;;) {
+    const r = await fetch(`/api/check/${id}`);
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "Lost track of this check.");
+    if (j.status === "done") return render(j.result);
+    if (j.status === "error") throw new Error(j.error);
+    setStage(j.status, j.elapsed);
+    await new Promise((ok) => setTimeout(ok, 1500));
+  }
+}
+
+function render(res) {
+  const by = Object.fromEntries(res.passages.map((p) => [p.pid, p]));
+  const srcs = (pids) => [...new Set(pids.map((p) => by[p]?.source).filter(Boolean))].join(", ");
+  const pct = Math.round(res.confidence * 100);
+  let html = `
+    <div class="card verdict" data-l="${res.label}">
+      <p class="claim">“${esc(res.claim)}”</p>
+      <div class="verdict-head">
+        <div class="v-icon">${icon(res.label)}</div>
+        <div><h2>${NAME[res.label]}</h2><p class="headline">${HEADLINE[res.label]}</p></div>
+      </div>
+      ${res.summary ? `<p class="summary">${esc(res.summary)}</p>` : ""}
+      <div class="meter"><span>Confidence</span><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}%</span></div>
+    </div>`;
+
+  if (res.parts.length > 1 || res.label !== "NEE") {
+    html += `<h3>What we checked</h3><div class="parts">` + res.parts.map((p) => `
+      <div class="part">
+        <span class="pill p-${p.label}">${NAME[p.label]}</span>
+        <div><div>${esc(p.text)}</div>${p.cited.length ? `<div class="sub">Based on ${esc(srcs(p.cited))}</div>` : ""}</div>
+      </div>`).join("") + `</div>`;
+  }
+
+  const used = res.passages.filter((p) => p.used).length;
+  html += `<h3>Evidence <span class="meta">· ${res.passages.length} sources${used ? `, ${used} used for the verdict` : ""}</span></h3>`;
+  html += res.passages.map((p) => `
+    <article class="ev ${p.used ? "" : "unused"}">
+      <div class="ev-head">
+        <div class="avatar" style="background:hsl(${hue(p.source)} 45% 46%)">${esc((p.source || "?")[0])}</div>
+        <div><div class="src">${esc(p.source || "Unknown source")}</div>
+          <div class="meta">${p.date ? esc(p.date) + " · " : ""}${esc(p.tier_label)}</div></div>
+        <div class="pills">
+          <span class="pill p-tier">Tier ${p.tier}</span>
+          <span class="pill p-${p.relation}">${REL[p.relation] || esc(p.relation)}</span>
+        </div>
+      </div>
+      <blockquote>${esc(p.text)}</blockquote>
+      ${p.note && !p.used ? `<p class="note">Why it wasn't used: ${esc(p.note)}</p>` : ""}
+      <div class="ev-foot">
+        <button class="linkish more" type="button">Show more</button>
+        ${safeUrl(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>` : ""}
+      </div>
+    </article>`).join("");
+
+  html += `
+    <details>
+      <summary>Technical details</summary>
+      <h4>How each part was decided</h4><pre>${esc(res.rationale)}</pre>
+      ${res.report ? `<h4>Search notes (written while gathering evidence, not used for the verdict)</h4><pre>${esc(res.report)}</pre>` : ""}
+      <h4>Source tiers</h4>
+      <ul><li>Tier 1: test lab, peer-reviewed journal, government or scientific agency</li>
+          <li>Tier 2: reputable news outlet or fact-checker</li>
+          <li>Tier 3: the maker or anyone with a stake in the claim</li>
+          <li>Tier 4: forum, social media, personal blog or unknown</li></ul>
+      <p style="margin-top:12px">Each source is first judged on its own. When none settles a part of the claim, the sources are also read together.</p>
+    </details>`;
+
+  const out = $("#result");
+  out.innerHTML = html;
+  out.hidden = false;
+  for (const q of out.querySelectorAll(".ev")) {
+    const bq = q.querySelector("blockquote"), btn = q.querySelector(".more");
+    if (bq.scrollHeight <= bq.clientHeight + 2) btn.remove();
+    else btn.onclick = () => { bq.classList.toggle("open"); btn.textContent = bq.classList.contains("open") ? "Show less" : "Show more"; };
+  }
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>
