@@ -67,7 +67,10 @@ with st.expander("Use my own evidence instead of a web search"):
     raw = st.text_area("One block per passage: first line 'source | url | date', then the text; blank line between blocks",
                        height=200)
 
-if st.button("Check claim", type="primary", disabled=not claim.strip()):
+if st.button("Check claim", type="primary"):
+    if not claim.strip():
+        st.warning("Type a claim or upload a screenshot first.")
+        st.stop()
     report = ""
     if raw.strip():
         passages = parse_passages(raw)
