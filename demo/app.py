@@ -51,5 +51,5 @@ if st.button("Check") and claim and raw.strip():
     st.header(f"{out['label']} (confidence {out['confidence']:.2f})")
     st.write("Passages relied on:", ", ".join(out["cited"]) or "none")
     st.code(out["rationale"])
-    st.table([{"passage": pid, "relation": rel, "source tier": out["trace"]["passages"][pid]["source_tier"]}
+    st.table([{"passage": pid, "relation": rel, "source tier": out["trace"]["passages"][pid]["tier"]}
               for pid, rel in out["trace"]["passage_relations"].items()])
