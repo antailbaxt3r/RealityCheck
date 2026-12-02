@@ -77,14 +77,17 @@ def shape(claim, passages, out, report):
     for pid, o in t["passages"].items():
         reasons = [j["mismatch_reason"] for j in o.get("judgments", []) if j.get("mismatch") != "none" and j.get("mismatch_reason")]
         notes[pid] = reasons[0] if reasons else ""
+    together = {pid: r["stance"] for r in reads for pid in r.get("cited", [])}
     cards = []
     for p in passages:
-        tier = t["passages"][p["pid"]]["tier"]
-        cards.append({**p, "tier": tier, "tier_label": TIER_LABEL.get(tier, ""), "relation": t["passage_relations"].get(p["pid"]),
-                      "used": p["pid"] in used, "note": notes.get(p["pid"], "")})
+        tier, rel = t["passages"][p["pid"]]["tier"], t["passage_relations"].get(p["pid"])
+        joint = rel not in ("supports", "refutes") and p["pid"] in together  # counts only when read with the others
+        cards.append({**p, "tier": tier, "tier_label": TIER_LABEL.get(tier, ""), "relation": together[p["pid"]] if joint else rel,
+                      "together": joint, "used": p["pid"] in used, "note": notes.get(p["pid"], "")})
     cards.sort(key=lambda c: not c["used"])
-    parts = [{"text": s["text"], "label": t["per_subclaim"][s["id"]][0], "cited": t["per_subclaim"][s["id"]][2]}
-             for s in t["subclaims"]]
+    sc_reads = lambda sc: [pid for r in reads if r.get("sc") == sc for pid in r.get("cited", [])]
+    parts = [{"text": s["text"], "label": t["per_subclaim"][s["id"]][0],
+              "cited": list(dict.fromkeys(t["per_subclaim"][s["id"]][2] + sc_reads(s["id"])))} for s in t["subclaims"]]
     return {"claim": claim, "label": out["label"], "confidence": out["confidence"], "summary": " ".join(r["reason"] for r in reads),
             "parts": parts, "passages": cards, "report": report, "rationale": out["rationale"]}
 

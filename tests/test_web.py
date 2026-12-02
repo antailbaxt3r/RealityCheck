@@ -36,7 +36,8 @@ def test_parse_passages_and_shape():
         "passages": {"P1": {"tier": 1, "judgments": [{"mismatch": "none", "mismatch_reason": ""}]},
                      "P2": {"tier": 4, "judgments": [{"mismatch": "entity", "mismatch_reason": "only Derulo"}]}},
         "passage_relations": {"P1": "not_applicable", "P2": "not_applicable"},
-        "bundle_reads": [{"stance": "supports", "cited": ["P1", "P2"], "reason": "6'6\" > 5'10\""}]}}
+        "bundle_reads": [{"sc": "SC1", "stance": "supports", "cited": ["P1", "P2"], "reason": "6'6\" > 5'10\""}]}}
     res = web.shape("Kobe is taller than Derulo", ps, out, "")
     assert res["summary"] == "6'6\" > 5'10\"" and [p["used"] for p in res["passages"]] == [True, True]
-    assert res["passages"][1]["note"] == "only Derulo" and res["parts"][0]["cited"] == ["P1"]
+    assert res["passages"][1]["note"] == "only Derulo" and res["parts"][0]["cited"] == ["P1", "P2"]
+    assert [(p["relation"], p["together"]) for p in res["passages"]] == [("supports", True), ("supports", True)]

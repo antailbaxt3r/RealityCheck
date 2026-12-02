@@ -338,7 +338,7 @@ function render(res) {
           <div class="meta">${p.date ? esc(p.date) + " · " : ""}${esc(p.tier_label)}</div></div>
         <div class="pills">
           <span class="pill p-tier">Tier ${p.tier}</span>
-          <span class="pill p-${p.relation}">${REL[p.relation] || esc(p.relation)}</span>
+          <span class="pill p-${p.relation}">${REL[p.relation] || esc(p.relation)}${p.together ? " · read together" : ""}</span>
         </div>
       </div>
       <blockquote>${esc(p.text)}</blockquote>
