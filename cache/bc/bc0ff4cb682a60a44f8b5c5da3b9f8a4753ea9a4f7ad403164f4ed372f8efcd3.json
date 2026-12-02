@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim mentions the WHO (World Health Organization) and discusses a procedural guideline related to controlling a disease, which falls under the category of health and science.", "topic": "science_health"}, "usage": {"input_tokens": 106, "output_tokens": 46, "model": "qwen2.5:7b-instruct", "latency_s": 3.65}}

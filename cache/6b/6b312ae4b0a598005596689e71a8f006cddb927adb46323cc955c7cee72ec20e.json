@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and focuses on a political figure's business interests, rather than scientific or technological matters.", "topic": "other"}, "usage": {"input_tokens": 116, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 3.12}}

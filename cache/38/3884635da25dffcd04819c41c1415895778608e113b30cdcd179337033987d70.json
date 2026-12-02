@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves the CDC, a public health agency, and discusses the relationship between vaccines and autism, which are related to public health and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 125, "output_tokens": 44, "model": "qwen2.5:7b-instruct", "latency_s": 4.09}}

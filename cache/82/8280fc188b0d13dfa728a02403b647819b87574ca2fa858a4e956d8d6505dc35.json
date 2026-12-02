@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a health-related product and a disease, which are key elements of the 'science_health' category.", "topic": "science_health"}, "usage": {"input_tokens": 100, "output_tokens": 38, "model": "qwen2.5:7b-instruct", "latency_s": 3.7}}

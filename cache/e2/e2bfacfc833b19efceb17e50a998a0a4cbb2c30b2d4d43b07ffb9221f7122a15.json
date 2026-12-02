@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves topics such as the economic conditions and benefits of a specific workforce, which are related to policy and social issues.", "topic": "other"}, "usage": {"input_tokens": 111, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.66}}

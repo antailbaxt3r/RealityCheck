@@ -1,0 +1,1 @@
+{"output": {"reason": "scientific findings", "topic": "science_health"}, "usage": {"input_tokens": 98, "output_tokens": 18, "model": "qwen2.5:7b-instruct", "latency_s": 3.4}}

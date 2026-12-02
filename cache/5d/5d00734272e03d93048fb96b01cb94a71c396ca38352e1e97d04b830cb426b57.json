@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim relates to the status of a disease (measles) in the UK, which falls under the category of public health and disease management.", "topic": "science_health"}, "usage": {"input_tokens": 105, "output_tokens": 45, "model": "qwen2.5:7b-instruct", "latency_s": 4.02}}

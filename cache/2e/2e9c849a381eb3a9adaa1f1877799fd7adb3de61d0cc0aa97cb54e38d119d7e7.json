@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a study on mental health trends among young teenagers, which falls under the category of scientific findings related to health and well-being.", "topic": "science_health"}, "usage": {"input_tokens": 103, "output_tokens": 43, "model": "qwen2.5:7b-instruct", "latency_s": 23.77}}

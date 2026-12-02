@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "There is a limit to the number of times one can test for Covid-19.", "entity": "", "comparator": "", "metric": "frequency of testing", "quantity": "", "condition": "", "time": "2020-08-03"}]}, "usage": {"input_tokens": 417, "output_tokens": 80, "model": "qwen2.5:14b-instruct", "latency_s": 4.64}}

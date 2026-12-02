@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a health organization's statement about the health status of animals in relation to a specific disease, which falls under the category of disease or health issues.", "topic": "science_health"}, "usage": {"input_tokens": 103, "output_tokens": 47, "model": "qwen2.5:7b-instruct", "latency_s": 13.73}}

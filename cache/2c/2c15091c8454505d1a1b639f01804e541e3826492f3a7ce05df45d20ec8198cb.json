@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a vaccination program, which falls under the category of public health and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 123, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 2.69}}

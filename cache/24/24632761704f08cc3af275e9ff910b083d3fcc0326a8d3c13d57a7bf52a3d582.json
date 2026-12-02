@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Ewedu will cure COVID-19.", "entity": "Ewedu", "comparator": "", "metric": "cure", "quantity": "will cure", "condition": "COVID-19", "time": "2020-04-06"}]}, "usage": {"input_tokens": 417, "output_tokens": 95, "model": "qwen2.5:7b-instruct", "latency_s": 2.83}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to environmental science, specifically greenhouse gas emissions in the USA.", "topic": "science_health"}, "usage": {"input_tokens": 100, "output_tokens": 31, "model": "qwen2.5:7b-instruct", "latency_s": 2.81}}

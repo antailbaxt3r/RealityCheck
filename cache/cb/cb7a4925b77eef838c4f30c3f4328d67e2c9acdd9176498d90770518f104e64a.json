@@ -1,0 +1,1 @@
+{"output": {"rationale": "P1 directly states that among every 4 drug users in Nigeria, 1 is a woman, which is equivalent to 25%. This evidence directly verifies the claim.", "label": "Supported", "confidence": 0.95, "cited": ["P1"]}, "usage": {"input_tokens": 526, "output_tokens": 66, "model": "qwen2.5:14b-instruct", "latency_s": 4.63}}

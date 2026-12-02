@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim focuses on political parties and their policies, not on scientific findings, medicine, disease, vaccines, nutrition, climate or environmental science, nor technology. Therefore, it falls under general politics and policy.", "topic": "other"}, "usage": {"input_tokens": 105, "output_tokens": 55, "model": "qwen2.5:7b-instruct", "latency_s": 4.19}}

@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Chloroquine would be made available.", "entity": "Chloroquine", "comparator": "", "metric": "availability", "quantity": "almost immediately", "condition": "", "time": "2020-03-19"}]}, "usage": {"input_tokens": 425, "output_tokens": 89, "model": "qwen2.5:14b-instruct", "latency_s": 5.16}}

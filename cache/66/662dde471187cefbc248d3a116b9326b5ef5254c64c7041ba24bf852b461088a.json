@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim focuses on political actions and outcomes related to the COVID-19 pandemic, specifically regarding politicians and their behavior or consequences.", "topic": "other"}, "usage": {"input_tokens": 115, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.29}}

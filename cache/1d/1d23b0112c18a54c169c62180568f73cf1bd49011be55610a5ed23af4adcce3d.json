@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves the deliberate exposure to a virus, which is related to disease and public health measures.", "topic": "science_health"}, "usage": {"input_tokens": 124, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 3.24}}

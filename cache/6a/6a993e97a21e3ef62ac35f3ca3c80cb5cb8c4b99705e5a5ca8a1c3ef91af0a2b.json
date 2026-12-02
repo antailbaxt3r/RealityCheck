@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to the effectiveness of cloth masks, which relates to medical devices and health.", "topic": "science_health"}, "usage": {"input_tokens": 95, "output_tokens": 34, "model": "qwen2.5:7b-instruct", "latency_s": 3.45}}

@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Vitamin D has been shown to help protect against COVID-19.", "entity": "", "comparator": "", "metric": "protection against COVID-19", "quantity": "", "condition": "", "time": "2020-06-08"}]}, "usage": {"input_tokens": 416, "output_tokens": 93, "model": "qwen2.5:7b-instruct", "latency_s": 3.06}}

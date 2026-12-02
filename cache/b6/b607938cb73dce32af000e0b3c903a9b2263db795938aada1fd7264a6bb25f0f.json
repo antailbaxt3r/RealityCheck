@@ -1,0 +1,1 @@
+{"output": {"reason": "None of the passages give nursing home death figures for either Georgia or North Carolina. They cover only total cases and total deaths, so the nursing home comparison cannot be settled.", "stance": "neutral", "confidence": 0.88, "cited": []}, "usage": {"input_tokens": 1282, "output_tokens": 87, "model": "claude-opus-5-5", "latency_s": 2.47}}

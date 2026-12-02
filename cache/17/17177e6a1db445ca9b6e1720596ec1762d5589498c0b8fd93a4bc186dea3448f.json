@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves medical costs and their impact on personal finances, which relates to health and economic consequences.", "topic": "science_health"}, "usage": {"input_tokens": 104, "output_tokens": 38, "model": "qwen2.5:7b-instruct", "latency_s": 3.21}}

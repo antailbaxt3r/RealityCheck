@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a text message related to public health advice during a lockdown, which is associated with medical and disease-related topics.", "topic": "science_health"}, "usage": {"input_tokens": 133, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.39}}

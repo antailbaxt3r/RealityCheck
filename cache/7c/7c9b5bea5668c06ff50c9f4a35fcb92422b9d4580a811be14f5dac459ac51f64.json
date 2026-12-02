@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Alkaline foods have no effect on the risk of getting cancer.", "entity": "", "comparator": "", "metric": "risk of getting cancer", "quantity": "no effect", "condition": "in humans", "time": "2019-10-05"}]}, "usage": {"input_tokens": 416, "output_tokens": 95, "model": "qwen2.5:7b-instruct", "latency_s": 3.01}}

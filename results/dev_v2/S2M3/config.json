@@ -1,0 +1,19 @@
+{
+  "strategy": "S2M3",
+  "data": "data/dev_v2.jsonl",
+  "out": "results/dev_v2/S2M3",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "ablate": "",
+  "threshold": null,
+  "theta": null,
+  "subclaims": null,
+  "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "nli_tau": null,
+  "workers": 8,
+  "limit": 0,
+  "commit": "",
+  "n": 100,
+  "errors": 0,
+  "finished": "2026-12-01 20:51"
+}

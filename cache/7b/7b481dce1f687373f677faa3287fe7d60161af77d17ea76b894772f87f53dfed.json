@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to a change in terminology used by a public health organization regarding a disease, which falls under the category of disease or public health information.", "topic": "science_health"}, "usage": {"input_tokens": 119, "output_tokens": 46, "model": "qwen2.5:7b-instruct", "latency_s": 4.0}}

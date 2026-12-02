@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to the status of hospitals in Wuhan in relation to the coronavirus, which falls under the category of disease and public health.", "topic": "science_health"}, "usage": {"input_tokens": 111, "output_tokens": 47, "model": "qwen2.5:7b-instruct", "latency_s": 3.52}}

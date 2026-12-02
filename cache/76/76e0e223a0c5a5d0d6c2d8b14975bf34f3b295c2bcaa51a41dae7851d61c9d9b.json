@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses economic changes in drug pricing, which is related to policy and economics.", "topic": "other"}, "usage": {"input_tokens": 109, "output_tokens": 30, "model": "qwen2.5:7b-instruct", "latency_s": 3.11}}

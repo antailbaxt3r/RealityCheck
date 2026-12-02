@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves scientific findings related to a disease (COVID-19) and a medical treatment (hydroxychloroquine), which falls under the 'science_health' category.", "topic": "science_health"}, "usage": {"input_tokens": 114, "output_tokens": 51, "model": "qwen2.5:7b-instruct", "latency_s": 3.42}}

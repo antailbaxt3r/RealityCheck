@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses the distribution of federal stimulus money in relation to the number of COVID-19 cases, which involves economic and policy aspects.", "topic": "other"}, "usage": {"input_tokens": 144, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.55}}

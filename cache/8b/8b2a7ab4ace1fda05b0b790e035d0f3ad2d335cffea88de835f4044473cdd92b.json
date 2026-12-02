@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and policy regarding health measures, specifically related to US President Trump's stance on vaccines.", "topic": "other"}, "usage": {"input_tokens": 102, "output_tokens": 36, "model": "qwen2.5:7b-instruct", "latency_s": 3.6}}

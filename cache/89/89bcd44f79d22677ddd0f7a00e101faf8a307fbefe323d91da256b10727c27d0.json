@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Viruses exist.", "entity": "", "comparator": "", "metric": "", "quantity": "", "condition": "", "time": "2020-04-27"}]}, "usage": {"input_tokens": 413, "output_tokens": 74, "model": "qwen2.5:7b-instruct", "latency_s": 2.32}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves radiation and its effects, which relates to scientific findings and health issues.", "topic": "science_health"}, "usage": {"input_tokens": 100, "output_tokens": 32, "model": "qwen2.5:7b-instruct", "latency_s": 3.28}}

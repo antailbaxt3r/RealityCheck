@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim focuses on carbon emissions and the US administration, which are related to environmental policy and politics.", "topic": "other"}, "usage": {"input_tokens": 108, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 3.15}}

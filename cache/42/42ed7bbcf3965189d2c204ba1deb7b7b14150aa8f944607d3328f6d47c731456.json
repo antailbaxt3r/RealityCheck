@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "flu vaccines make people more vulnerable to infections", "entity": "flu vaccines", "comparator": "", "metric": "vulnerability to infections", "quantity": "more", "condition": "", "time": "2020-05-07"}]}, "usage": {"input_tokens": 415, "output_tokens": 90, "model": "qwen2.5:14b-instruct", "latency_s": 5.21}}

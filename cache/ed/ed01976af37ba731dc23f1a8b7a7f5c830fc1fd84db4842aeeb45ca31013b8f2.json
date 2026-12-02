@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to politics and policy, specifically mentioning a U.S. President and a piece of legislation.", "topic": "other"}, "usage": {"input_tokens": 124, "output_tokens": 36, "model": "qwen2.5:7b-instruct", "latency_s": 3.6}}

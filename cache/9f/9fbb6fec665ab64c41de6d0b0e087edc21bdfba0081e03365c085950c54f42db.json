@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a specific event (the Utah Jazz receiving tests) and a general statement about testing availability in some states, which relates to public health and the distribution of medical supplies during a pandemic.", "topic": "science_health"}, "usage": {"input_tokens": 113, "output_tokens": 57, "model": "qwen2.5:7b-instruct", "latency_s": 4.4}}

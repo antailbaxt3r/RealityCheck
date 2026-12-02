@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses the cost of drugs, which relates to healthcare and pricing policies.", "topic": "other"}, "usage": {"input_tokens": 110, "output_tokens": 30, "model": "qwen2.5:7b-instruct", "latency_s": 4.02}}

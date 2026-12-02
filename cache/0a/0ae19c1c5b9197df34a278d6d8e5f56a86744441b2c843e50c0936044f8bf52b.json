@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a health issue (brain cancer) and discusses a specific environmental factor (burn pits), which relates to exposure to toxic substances. This aligns with the 'science_health' category.", "topic": "science_health"}, "usage": {"input_tokens": 110, "output_tokens": 54, "model": "qwen2.5:7b-instruct", "latency_s": 4.01}}

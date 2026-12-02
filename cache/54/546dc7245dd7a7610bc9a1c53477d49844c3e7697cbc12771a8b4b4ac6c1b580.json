@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Contraceptive pills can cause cancer.", "entity": "contraceptive pills", "comparator": "", "metric": "risk of cancer", "quantity": "can cause", "condition": "", "time": "2019-08-29"}]}, "usage": {"input_tokens": 412, "output_tokens": 90, "model": "qwen2.5:14b-instruct", "latency_s": 5.19}}

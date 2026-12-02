@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves government schemes and benefits, which fall under the category of policy and social welfare programs.", "topic": "other"}, "usage": {"input_tokens": 128, "output_tokens": 34, "model": "qwen2.5:7b-instruct", "latency_s": 2.82}}

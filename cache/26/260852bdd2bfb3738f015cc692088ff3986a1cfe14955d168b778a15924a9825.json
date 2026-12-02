@@ -1,0 +1,1 @@
+{"output": {"rationale": "The evidence from P2 directly states that there is no WHO published lockdown procedure. P3 mentions myth-busters but does not refer to any specific lockdown procedure.", "label": "Refuted", "confidence": 0.95, "cited": ["P2"]}, "usage": {"input_tokens": 548, "output_tokens": 64, "model": "qwen2.5:14b-instruct", "latency_s": 4.53}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and policy related to the COVID-19 pandemic, not directly related to science, health, or technology.", "topic": "other"}, "usage": {"input_tokens": 108, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.04}}

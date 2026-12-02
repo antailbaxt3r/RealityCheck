@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Dogs can detect the presence of SARS-CoV-2 on humans.", "entity": "Dogs", "comparator": "", "metric": "Detection of SARS-CoV-2", "quantity": "", "condition": "On humans", "time": "unknown"}]}, "usage": {"input_tokens": 406, "output_tokens": 92, "model": "qwen2.5:14b-instruct", "latency_s": 5.8}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses political support for a nonbinding resolution related to climate change.", "topic": "other"}, "usage": {"input_tokens": 141, "output_tokens": 29, "model": "qwen2.5:7b-instruct", "latency_s": 3.2}}

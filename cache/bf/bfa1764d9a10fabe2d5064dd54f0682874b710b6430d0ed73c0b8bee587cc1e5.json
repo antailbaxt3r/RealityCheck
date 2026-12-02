@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim is about a political statement made by a public figure, not related to science, health, or technology.", "topic": "other"}, "usage": {"input_tokens": 120, "output_tokens": 38, "model": "qwen2.5:7b-instruct", "latency_s": 3.9}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a government agency and death counts, which are related to public health and policy.", "topic": "other"}, "usage": {"input_tokens": 105, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 3.08}}

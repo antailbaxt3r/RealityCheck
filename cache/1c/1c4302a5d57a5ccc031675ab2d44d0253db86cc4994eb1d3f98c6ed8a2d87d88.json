@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a disease (COVID-19) and touches on scientific and medical aspects, but the primary focus is on a conspiracy theory rather than established scientific findings or medical facts.", "topic": "other"}, "usage": {"input_tokens": 106, "output_tokens": 51, "model": "qwen2.5:7b-instruct", "latency_s": 5.07}}

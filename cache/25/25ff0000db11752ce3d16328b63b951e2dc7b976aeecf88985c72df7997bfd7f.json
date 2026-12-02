@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to global carbon emissions, which falls under the category of climate or environmental science.", "topic": "science_health"}, "usage": {"input_tokens": 97, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 2.84}}

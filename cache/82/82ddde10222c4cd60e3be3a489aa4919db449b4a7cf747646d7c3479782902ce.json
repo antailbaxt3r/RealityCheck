@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to the operational procedures of COVID-19 testing centers, which falls under the category of public health and medical services.", "topic": "science_health"}, "usage": {"input_tokens": 124, "output_tokens": 43, "model": "qwen2.5:7b-instruct", "latency_s": 3.3}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves statistics related to drug overdoses, which falls under the category of public health and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 125, "output_tokens": 36, "model": "qwen2.5:7b-instruct", "latency_s": 3.4}}

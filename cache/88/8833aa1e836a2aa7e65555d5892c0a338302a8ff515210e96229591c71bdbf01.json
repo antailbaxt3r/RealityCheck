@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a specific incident related to a laboratory and COVID-19 testing, which falls under health and medical issues.", "topic": "science_health"}, "usage": {"input_tokens": 106, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.44}}

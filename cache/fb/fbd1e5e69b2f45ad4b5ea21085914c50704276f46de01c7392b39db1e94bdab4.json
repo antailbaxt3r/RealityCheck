@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim relates to the effectiveness of masks in preventing the spread of COVID-19, which falls under the category of public health and medical science.", "topic": "science_health"}, "usage": {"input_tokens": 106, "output_tokens": 45, "model": "qwen2.5:7b-instruct", "latency_s": 3.5}}

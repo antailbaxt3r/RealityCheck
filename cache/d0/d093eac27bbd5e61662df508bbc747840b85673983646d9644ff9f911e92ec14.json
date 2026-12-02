@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves government policy and instructions, which fall under political and policy-related topics.", "topic": "other"}, "usage": {"input_tokens": 160, "output_tokens": 31, "model": "qwen2.5:7b-instruct", "latency_s": 3.02}}

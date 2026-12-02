@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves the use of face masks, which relates to public health and safety measures during disease outbreaks, such as a pandemic.", "topic": "science_health"}, "usage": {"input_tokens": 95, "output_tokens": 44, "model": "qwen2.5:7b-instruct", "latency_s": 4.03}}

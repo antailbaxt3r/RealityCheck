@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves legal and policy aspects rather than scientific or technological topics.", "topic": "other"}, "usage": {"input_tokens": 105, "output_tokens": 28, "model": "qwen2.5:7b-instruct", "latency_s": 2.65}}

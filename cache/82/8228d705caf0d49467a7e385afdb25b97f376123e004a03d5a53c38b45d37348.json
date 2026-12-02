@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses political relations and human rights issues, not scientific findings, technology, or other specified topics.", "topic": "other"}, "usage": {"input_tokens": 146, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 2.99}}

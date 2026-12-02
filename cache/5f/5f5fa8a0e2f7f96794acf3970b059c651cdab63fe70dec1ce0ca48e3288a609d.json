@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves the spread of a disease, specifically COVID-19 cases in India, which falls under the category of disease within the 'science_health' topic.", "topic": "science_health"}, "usage": {"input_tokens": 111, "output_tokens": 48, "model": "qwen2.5:7b-instruct", "latency_s": 3.79}}

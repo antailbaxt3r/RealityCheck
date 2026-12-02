@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves public health and the actions of a government agency (CDC), which relates to health and medical issues.", "topic": "science_health"}, "usage": {"input_tokens": 120, "output_tokens": 38, "model": "qwen2.5:7b-instruct", "latency_s": 2.82}}

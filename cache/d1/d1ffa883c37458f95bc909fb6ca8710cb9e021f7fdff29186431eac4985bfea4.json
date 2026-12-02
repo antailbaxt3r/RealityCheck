@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to a government policy and financial support, which falls under the category of politics and policy.", "topic": "other"}, "usage": {"input_tokens": 123, "output_tokens": 37, "model": "qwen2.5:7b-instruct", "latency_s": 3.61}}

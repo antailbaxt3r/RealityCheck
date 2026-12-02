@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "The United States has reached herd immunity for COVID-19", "entity": "", "comparator": "", "metric": "herd immunity status", "quantity": "reached", "condition": "", "time": "2020-08-14"}]}, "usage": {"input_tokens": 419, "output_tokens": 91, "model": "qwen2.5:7b-instruct", "latency_s": 3.15}}

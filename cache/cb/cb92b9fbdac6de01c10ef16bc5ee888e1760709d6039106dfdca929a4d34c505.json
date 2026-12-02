@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses political promises and budget proposals related to government policies and programs, specifically Social Security and Medicare.", "topic": "other"}, "usage": {"input_tokens": 127, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 3.48}}

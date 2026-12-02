@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "4% of deaths in Nigeria were caused by cancer in 2018.", "entity": "", "comparator": "", "metric": "percentage of deaths", "quantity": "4%", "condition": "in 2018", "time": "2018"}]}, "usage": {"input_tokens": 431, "output_tokens": 94, "model": "qwen2.5:7b-instruct", "latency_s": 3.36}}

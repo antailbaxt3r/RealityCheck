@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics, policy, and economics, rather than focusing on scientific findings, medicine, disease, vaccines, nutrition, climate or environmental science, or technology.", "topic": "other"}, "usage": {"input_tokens": 114, "output_tokens": 48, "model": "qwen2.5:7b-instruct", "latency_s": 3.43}}

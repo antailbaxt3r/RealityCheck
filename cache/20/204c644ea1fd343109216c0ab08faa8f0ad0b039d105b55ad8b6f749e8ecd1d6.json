@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves scientific professionals and a declaration related to climate, which falls under climate or environmental science.", "topic": "science_health"}, "usage": {"input_tokens": 119, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 3.84}}

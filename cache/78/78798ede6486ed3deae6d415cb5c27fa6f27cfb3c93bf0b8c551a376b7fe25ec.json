@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim focuses on political intentions regarding climate change policies.", "topic": "other"}, "usage": {"input_tokens": 110, "output_tokens": 25, "model": "qwen2.5:7b-instruct", "latency_s": 3.66}}

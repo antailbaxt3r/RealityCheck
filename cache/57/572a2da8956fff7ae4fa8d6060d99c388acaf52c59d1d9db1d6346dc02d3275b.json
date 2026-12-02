@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and policy, specifically relating to a local government decision (lockdown) and a technology issue (5G coverage).", "topic": "other"}, "usage": {"input_tokens": 107, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.25}}

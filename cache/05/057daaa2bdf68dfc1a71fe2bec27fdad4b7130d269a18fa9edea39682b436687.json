@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves public health policies and their outcomes, which are related to disease and health.", "topic": "science_health"}, "usage": {"input_tokens": 111, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 4.16}}

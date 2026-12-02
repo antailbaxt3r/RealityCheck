@@ -1,0 +1,1 @@
+{"output": {"reason": "other", "topic": "other"}, "usage": {"input_tokens": 136, "output_tokens": 17, "model": "qwen2.5:7b-instruct", "latency_s": 2.81}}

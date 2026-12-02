@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Ivermectin is a treatment for coronavirus.", "entity": "Ivermectin", "comparator": "", "metric": "efficacy as treatment for coronavirus", "quantity": "is a treatment", "condition": "coronavirus infection", "time": "2020-10-26"}]}, "usage": {"input_tokens": 1028, "output_tokens": 113, "model": "claude-opus-5-5", "latency_s": 2.67}}

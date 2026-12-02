@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and mentions a specific policy decision by a political figure, President Donald Trump. It does not primarily focus on scientific findings, technology, or other topics listed.", "topic": "other"}, "usage": {"input_tokens": 123, "output_tokens": 50, "model": "qwen2.5:7b-instruct", "latency_s": 4.7}}

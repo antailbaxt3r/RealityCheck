@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to political matters and the context of an investigation, which does not fall under the categories of science, health, or technology. It is related to policy and government actions.", "topic": "other"}, "usage": {"input_tokens": 114, "output_tokens": 52, "model": "qwen2.5:7b-instruct", "latency_s": 4.56}}

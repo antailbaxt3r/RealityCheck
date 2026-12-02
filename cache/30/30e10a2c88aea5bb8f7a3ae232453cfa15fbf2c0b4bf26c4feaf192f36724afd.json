@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a discussion on the approval and withdrawal of a drug by a regulatory body, which relates to medicine and public health policies.", "topic": "science_health"}, "usage": {"input_tokens": 113, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 4.07}}

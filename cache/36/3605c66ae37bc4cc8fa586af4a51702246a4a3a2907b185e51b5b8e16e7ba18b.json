@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a specific event related to a domesticated animal and a virus, which falls under the category of scientific findings or public health issues.", "topic": "science_health"}, "usage": {"input_tokens": 120, "output_tokens": 45, "model": "qwen2.5:7b-instruct", "latency_s": 4.09}}

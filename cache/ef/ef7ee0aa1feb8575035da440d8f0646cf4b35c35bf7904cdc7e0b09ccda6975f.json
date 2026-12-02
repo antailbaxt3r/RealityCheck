@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses economic growth and its relation to a global event (Covid-19 pandemic), which falls under economic and policy-related topics.", "topic": "other"}, "usage": {"input_tokens": 156, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.67}}

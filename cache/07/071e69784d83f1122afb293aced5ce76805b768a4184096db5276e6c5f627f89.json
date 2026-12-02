@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a medical event (death from COVID-19) and a hospital, which relates to health and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 100, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.41}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a specific event and its impact on public health, which relates to disease and public health measures.", "topic": "science_health"}, "usage": {"input_tokens": 106, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.02}}

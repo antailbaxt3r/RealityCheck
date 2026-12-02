@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim focuses on political and economic aspects rather than science, technology, or other specified categories.", "topic": "other"}, "usage": {"input_tokens": 128, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 3.12}}

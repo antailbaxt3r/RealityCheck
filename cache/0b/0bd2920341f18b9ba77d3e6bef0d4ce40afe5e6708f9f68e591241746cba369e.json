@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Garlic can kill brain cancer cells", "entity": "Garlic", "comparator": "", "metric": "cell death", "quantity": "can kill", "condition": "in laboratory settings", "time": "2017-06-12"}]}, "usage": {"input_tokens": 413, "output_tokens": 91, "model": "qwen2.5:7b-instruct", "latency_s": 2.99}}

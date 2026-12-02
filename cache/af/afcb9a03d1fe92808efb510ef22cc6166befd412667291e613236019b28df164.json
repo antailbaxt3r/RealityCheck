@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a social media meme and discusses a vaccine, which relates to public health and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 104, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 2.99}}

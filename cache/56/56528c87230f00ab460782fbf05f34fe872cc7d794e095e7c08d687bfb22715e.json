@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Drinking water regularly kills COVID-19.", "entity": "drinking water regularly", "comparator": "", "metric": "killing COVID-19 (SARS-CoV-2)", "quantity": "will kill", "condition": "", "time": "2020-03-10"}]}, "usage": {"input_tokens": 1027, "output_tokens": 108, "model": "claude-opus-5-5", "latency_s": 2.82}}

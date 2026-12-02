@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to economic and energy policy.", "topic": "other"}, "usage": {"input_tokens": 104, "output_tokens": 24, "model": "qwen2.5:7b-instruct", "latency_s": 3.72}}

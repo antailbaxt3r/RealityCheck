@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to the source of electricity in Rwanda, which falls under energy technology.", "topic": "technology"}, "usage": {"input_tokens": 99, "output_tokens": 32, "model": "qwen2.5:7b-instruct", "latency_s": 3.44}}

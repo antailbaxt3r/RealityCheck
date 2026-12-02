@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a health-related issue and a harmful practice, which falls under the category of science and health.", "topic": "science_health"}, "usage": {"input_tokens": 99, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.98}}

@@ -1,0 +1,32 @@
+{
+  "S2M3": {
+    "n": 70,
+    "errors": 0,
+    "accuracy": 0.4714285714285714,
+    "macro_f1": 0.44917192585536236,
+    "recall_Supported": 0.55,
+    "recall_Refuted": 0.55,
+    "recall_Conflicting": 0.13333333333333333,
+    "recall_NEE": 0.6,
+    "nee_precision": 0.2727272727272727,
+    "nee_recall": 0.6,
+    "false_verdict_rate": 0.4,
+    "conflicting_f1": 0.2105263157894737,
+    "aurc": 0.6571105188244099,
+    "sel_acc@50": 0.4571428571428572,
+    "sel_acc@80": 0.4642857142857143,
+    "rfrr": 0.12857142857142856,
+    "cost_usd": 4.079467999999996,
+    "sec_per_claim": 3.177285714285714,
+    "relation_pairs": 247,
+    "relation_accuracy": 0.10121457489878542,
+    "relation_recall_supports": 0.0,
+    "relation_recall_refutes": 0.0,
+    "relation_recall_not_applicable": 0.0,
+    "relation_recall_irrelevant": 0.8928571428571429,
+    "tier_accuracy": 0.0,
+    "tier_from_registry": 0.5060728744939271,
+    "decomp_fallback_rate": 0.07142857142857142,
+    "quantity_decided": 0.06199460916442048
+  }
+}

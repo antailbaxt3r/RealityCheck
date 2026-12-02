@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses a government target related to emissions and the timeline for meeting that target, which falls under climate or environmental science.", "topic": "science_health"}, "usage": {"input_tokens": 121, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.28}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves unlicensed vaccines and their administration by non-medical staff, which relates to medical practices and public health policies.", "topic": "science_health"}, "usage": {"input_tokens": 109, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.18}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics, policy, and allegations of illegal activities, which do not fall under the categories of science, health, or technology.", "topic": "other"}, "usage": {"input_tokens": 102, "output_tokens": 43, "model": "qwen2.5:7b-instruct", "latency_s": 3.89}}

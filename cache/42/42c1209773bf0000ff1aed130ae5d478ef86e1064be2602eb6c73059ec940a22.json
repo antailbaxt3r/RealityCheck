@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses the spread of a disease, specifically COVID-19, and the predictability of its spread in the U.S., which falls under the category of disease and public health.", "topic": "science_health"}, "usage": {"input_tokens": 122, "output_tokens": 53, "model": "qwen2.5:7b-instruct", "latency_s": 3.98}}

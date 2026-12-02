@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and policy related to the handling of a public health crisis, rather than focusing on scientific findings, medicine, or technology.", "topic": "other"}, "usage": {"input_tokens": 105, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.49}}

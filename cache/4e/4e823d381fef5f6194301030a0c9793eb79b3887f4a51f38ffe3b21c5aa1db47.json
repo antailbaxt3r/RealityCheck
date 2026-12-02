@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Novel coronavirus remains infectious in the air for 8 hours.", "entity": "Novel coronavirus", "comparator": "", "metric": "infectious period", "quantity": "8 hours", "condition": "in the air", "time": "2020-03-22"}]}, "usage": {"input_tokens": 424, "output_tokens": 99, "model": "qwen2.5:7b-instruct", "latency_s": 3.36}}

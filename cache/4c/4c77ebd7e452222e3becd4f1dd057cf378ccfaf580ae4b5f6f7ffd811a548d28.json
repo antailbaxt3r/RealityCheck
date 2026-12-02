@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves political actions and statements made by a government official during a congressional hearing, which pertains to politics and legal proceedings.", "topic": "other"}, "usage": {"input_tokens": 127, "output_tokens": 40, "model": "qwen2.5:7b-instruct", "latency_s": 3.2}}

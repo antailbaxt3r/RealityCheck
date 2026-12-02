@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a health organization (WHO) and a vaccine (Polio), which falls under the category of scientific findings and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 108, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.42}}

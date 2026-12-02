@@ -1,0 +1,19 @@
+{
+  "strategy": "B1",
+  "data": "data/averitec_candidates.jsonl",
+  "out": "results/model/B1-14b",
+  "model": "qwen2.5:14b-instruct",
+  "effort": "medium",
+  "ablate": "",
+  "threshold": null,
+  "theta": null,
+  "subclaims": null,
+  "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "nli_tau": null,
+  "workers": 4,
+  "limit": 0,
+  "commit": "",
+  "n": 70,
+  "errors": 0,
+  "finished": "2026-11-19 19:21"
+}

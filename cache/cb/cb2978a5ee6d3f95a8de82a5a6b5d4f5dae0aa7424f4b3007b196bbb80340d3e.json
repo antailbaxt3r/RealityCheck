@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves scientific findings and disease, which fall under the 'science_health' category.", "topic": "science_health"}, "usage": {"input_tokens": 119, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 3.65}}

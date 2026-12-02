@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim does not pertain to science, health, or technology. It is related to policy and economics.", "topic": "other"}, "usage": {"input_tokens": 105, "output_tokens": 36, "model": "qwen2.5:7b-instruct", "latency_s": 3.02}}

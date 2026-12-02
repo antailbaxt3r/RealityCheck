@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves vaccines, which are related to medical science and health.", "topic": "science_health"}, "usage": {"input_tokens": 132, "output_tokens": 29, "model": "qwen2.5:7b-instruct", "latency_s": 3.9}}

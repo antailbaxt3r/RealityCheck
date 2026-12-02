@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a politician challenging a government decision, which falls under politics and policy.", "topic": "other"}, "usage": {"input_tokens": 126, "output_tokens": 32, "model": "qwen2.5:7b-instruct", "latency_s": 3.62}}

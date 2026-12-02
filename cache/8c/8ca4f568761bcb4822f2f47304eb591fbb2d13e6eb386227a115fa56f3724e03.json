@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim relates to the effects of face masks on the body, specifically hypoxia, which is a medical condition. Therefore, this falls under the category of 'science_health' as it involves scientific findings and medicine.", "topic": "science_health"}, "usage": {"input_tokens": 95, "output_tokens": 59, "model": "qwen2.5:7b-instruct", "latency_s": 4.1}}

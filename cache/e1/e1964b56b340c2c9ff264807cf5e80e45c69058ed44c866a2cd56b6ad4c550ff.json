@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves climate and weather disasters, which fall under the category of climate or environmental science.", "topic": "science_health"}, "usage": {"input_tokens": 112, "output_tokens": 34, "model": "qwen2.5:7b-instruct", "latency_s": 2.99}}

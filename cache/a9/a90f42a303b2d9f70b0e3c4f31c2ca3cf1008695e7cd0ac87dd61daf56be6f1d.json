@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to the contribution of clean energy, which falls under the category of environmental science.", "topic": "science_health"}, "usage": {"input_tokens": 121, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 3.69}}

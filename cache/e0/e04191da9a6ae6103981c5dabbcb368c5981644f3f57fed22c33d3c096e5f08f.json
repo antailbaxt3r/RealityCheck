@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to climate science, specifically the consensus on human-caused climate change.", "topic": "science_health"}, "usage": {"input_tokens": 96, "output_tokens": 33, "model": "qwen2.5:7b-instruct", "latency_s": 3.1}}

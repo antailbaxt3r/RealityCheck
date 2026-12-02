@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves healthcare workers and the availability of personal protective equipment (PPE), which relates to the provision and sufficiency of medical supplies during a public health crisis.", "topic": "science_health"}, "usage": {"input_tokens": 105, "output_tokens": 48, "model": "qwen2.5:7b-instruct", "latency_s": 4.18}}

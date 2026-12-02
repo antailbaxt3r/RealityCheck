@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves statistics from the World Health Organization related to health and disease in Nigeria.", "topic": "science_health"}, "usage": {"input_tokens": 113, "output_tokens": 32, "model": "qwen2.5:7b-instruct", "latency_s": 3.72}}

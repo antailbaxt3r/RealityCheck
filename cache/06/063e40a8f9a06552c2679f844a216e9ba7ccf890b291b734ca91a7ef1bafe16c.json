@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses the symptoms of a disease, specifically coronavirus, and the mechanism of how the virus affects the body.", "topic": "science_health"}, "usage": {"input_tokens": 102, "output_tokens": 38, "model": "qwen2.5:7b-instruct", "latency_s": 3.91}}

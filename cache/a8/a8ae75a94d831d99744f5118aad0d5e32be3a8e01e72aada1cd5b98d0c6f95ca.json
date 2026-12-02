@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves politics and conspiracy theories rather than scientific findings, medicine, or technology.", "topic": "other"}, "usage": {"input_tokens": 111, "output_tokens": 31, "model": "qwen2.5:7b-instruct", "latency_s": 2.71}}

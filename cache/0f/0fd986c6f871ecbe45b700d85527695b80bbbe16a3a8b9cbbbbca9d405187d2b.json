@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim pertains to a mortality rate reported by a recognized health organization, which relates to disease and public health information.", "topic": "science_health"}, "usage": {"input_tokens": 108, "output_tokens": 42, "model": "qwen2.5:7b-instruct", "latency_s": 3.88}}

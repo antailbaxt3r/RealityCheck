@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "25% of drug users in Nigeria are women", "entity": "drug users in Nigeria", "comparator": "", "metric": "percentage of women", "quantity": "25%", "condition": "", "time": "2019-06-13"}]}, "usage": {"input_tokens": 418, "output_tokens": 93, "model": "qwen2.5:14b-instruct", "latency_s": 5.48}}

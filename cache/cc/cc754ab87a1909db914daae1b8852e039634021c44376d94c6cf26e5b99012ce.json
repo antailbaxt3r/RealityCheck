@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a medical development (COVID-19 vaccine) and a pharmaceutical company (Bharat Biotech), which falls under the category of science and health.", "topic": "science_health"}, "usage": {"input_tokens": 117, "output_tokens": 49, "model": "qwen2.5:7b-instruct", "latency_s": 3.41}}

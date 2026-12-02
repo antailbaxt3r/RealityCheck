@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Remdesivir was approved by the FDA as a treatment for coronavirus.", "entity": "Remdesivir", "comparator": "", "metric": "treatment", "quantity": "", "condition": "coronavirus", "time": "2020-05-05"}]}, "usage": {"input_tokens": 418, "output_tokens": 97, "model": "qwen2.5:7b-instruct", "latency_s": 2.96}}

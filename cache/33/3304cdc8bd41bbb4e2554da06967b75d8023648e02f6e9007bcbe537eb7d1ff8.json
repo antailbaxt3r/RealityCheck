@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a specific health-related treatment infrastructure in India, which pertains to medical services and public health initiatives.", "topic": "science_health"}, "usage": {"input_tokens": 111, "output_tokens": 38, "model": "qwen2.5:7b-instruct", "latency_s": 3.75}}

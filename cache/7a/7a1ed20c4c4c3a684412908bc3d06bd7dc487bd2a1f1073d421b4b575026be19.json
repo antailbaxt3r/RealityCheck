@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a specific expenditure by a government, which falls under politics and policy.", "topic": "other"}, "usage": {"input_tokens": 102, "output_tokens": 30, "model": "qwen2.5:7b-instruct", "latency_s": 3.02}}

@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses economic policies and their potential impacts on workers, which are related to politics and economics.", "topic": "other"}, "usage": {"input_tokens": 119, "output_tokens": 34, "model": "qwen2.5:7b-instruct", "latency_s": 3.24}}

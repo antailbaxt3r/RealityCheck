@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "PCR tests for coronavirus pierce the blood-brain barrier.", "entity": "PCR tests for coronavirus", "comparator": "", "metric": "piercing the blood-brain barrier", "quantity": "", "condition": "", "time": "2020-07-06"}]}, "usage": {"input_tokens": 425, "output_tokens": 84, "model": "qwen2.5:14b-instruct", "latency_s": 4.99}}

@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Cancer is Candida or Fungus.", "entity": "", "comparator": "", "metric": "", "quantity": "", "condition": "", "time": "2019-03-01"}]}, "usage": {"input_tokens": 415, "output_tokens": 80, "model": "qwen2.5:7b-instruct", "latency_s": 2.67}}

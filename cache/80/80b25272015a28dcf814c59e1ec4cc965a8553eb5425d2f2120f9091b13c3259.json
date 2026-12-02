@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses unemployment levels in the context of a historical economic event, which falls under the domain of economics and policy.", "topic": "other"}, "usage": {"input_tokens": 107, "output_tokens": 41, "model": "qwen2.5:7b-instruct", "latency_s": 4.46}}

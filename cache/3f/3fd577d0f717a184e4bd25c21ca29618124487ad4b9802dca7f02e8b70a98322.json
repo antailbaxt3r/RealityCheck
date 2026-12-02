@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim involves a political figure and an organization, not directly related to science, health, or technology.", "topic": "other"}, "usage": {"input_tokens": 113, "output_tokens": 35, "model": "qwen2.5:7b-instruct", "latency_s": 3.18}}

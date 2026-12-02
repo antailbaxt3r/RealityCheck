@@ -1,0 +1,1 @@
+{"output": {"subclaims": [{"id": "SC1", "text": "Alkaline foods reduce the risk of cancer.", "entity": "", "comparator": "", "metric": "risk of cancer", "quantity": "reduced", "condition": "", "time": "2019-10-05"}]}, "usage": {"input_tokens": 416, "output_tokens": 75, "model": "qwen2.5:14b-instruct", "latency_s": 4.76}}

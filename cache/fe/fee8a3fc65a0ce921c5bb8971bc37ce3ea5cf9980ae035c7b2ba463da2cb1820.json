@@ -1,0 +1,1 @@
+{"output": {"reason": "The claim discusses the origin of a disease in the context of a specific year, which falls under the category of scientific findings and disease.", "topic": "science_health"}, "usage": {"input_tokens": 104, "output_tokens": 45, "model": "qwen2.5:7b-instruct", "latency_s": 3.22}}
