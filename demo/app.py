@@ -11,9 +11,12 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rc.retrieve import retrieve  # noqa: E402
-from rc.structured import s2  # noqa: E402
+from rc.structured import S2_RULES, structured  # noqa: E402
 
 MODEL = "claude-opus-5-5"
+# The demo turns on the whole-bundle read (off in the frozen, evaluated S2): web evidence for a comparison usually
+# comes split across pages (one height per page), and only reading the passages together can settle it.
+RULES = dict(S2_RULES, bundle_read=True)
 COLOR = {"Supported": "green", "Refuted": "red", "Conflicting": "orange", "NEE": "gray"}
 NAME = {"Supported": "Supported", "Refuted": "Refuted", "Conflicting": "Conflicting evidence", "NEE": "Not enough evidence"}
 
@@ -79,12 +82,17 @@ if st.button("Check claim", type="primary", disabled=not claim.strip()):
         st.warning("No citable evidence was found for this claim, so RealityCheck cannot judge it (Not enough evidence).")
         st.stop()
     with st.spinner(f"Checking {len(passages)} passages..."):
-        out = s2({"id": "demo", "claim": claim.strip(), "claim_date": None, "passages": passages},
-                 {"model": MODEL, "effort": "medium"})
+        out = structured({"id": "demo", "claim": claim.strip(), "claim_date": None, "passages": passages},
+                         {"model": MODEL, "effort": "medium"}, dict(RULES))
 
-    label = out["label"]
+    label, reads = out["label"], out["trace"].get("bundle_reads") or []
+    cited = sorted(set(out["cited"]) | {pid for r in reads if r.get("stance") != "neutral" for pid in r.get("cited", [])},
+                   key=lambda p: int(p[1:]))
     st.markdown(f"## :{COLOR[label]}[{NAME[label]}]")
-    st.write(f"Confidence {out['confidence']:.2f}. Passages relied on: {', '.join(out['cited']) or 'none'}.")
+    st.write(f"Confidence {out['confidence']:.2f}. Passages relied on: {', '.join(cited) or 'none'}.")
+    for r in reads:
+        if r.get("stance") != "neutral":
+            st.info(f"**Read together** ({', '.join(r.get('cited', []))}, {r['stance']}): {r.get('reason', '')}")
     with st.expander("How it decided"):
         st.code(out["rationale"], language=None)
 
@@ -99,4 +107,5 @@ if st.button("Check claim", type="primary", disabled=not claim.strip()):
         with st.expander("Search summary written while gathering evidence (not used for the verdict)"):
             st.write(report)
     st.caption("Tiers: 1 test lab, journal or agency; 2 reputable news or fact-checker; 3 the maker or an interested "
-               "party; 4 forum, social media or unknown. Web results change over time; this demo is not part of the evaluation.")
+               "party; 4 forum, social media or unknown. Each passage is judged on its own; when none settles the claim, "
+               "the passages are also read together. Web results change over time; this demo is not part of the evaluation.")
