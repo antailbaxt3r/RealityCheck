@@ -162,10 +162,11 @@ def test_bundle_read_settles_what_no_single_passage_does(monkeypatch):
 
     monkeypatch.setattr(structured, "chat_json", fake)
     monkeypatch.setattr(structured, "nli_probs", lambda pairs: [{"entailment": 0.95}] * len(pairs))
-    out = structured.s2(VIEW, CFG)
+    out = structured.structured(VIEW, CFG, dict(structured.S2_RULES, bundle_read=True))  # the pre-freeze S2 v2 rule
     assert out["label"] == "Refuted" and out["trace"]["bundle_reads"][0]["cited"] == ["P1"]  # unknown P9 dropped
     assert structured.s2m3(VIEW, CFG)["label"] == "NEE"
-    assert structured.s2(VIEW, {**CFG, "ablate": ["bundle_read"]})["label"] == "NEE"
+    assert structured.s2(VIEW, CFG)["label"] == "NEE"                    # freeze-v2: S2 no longer reads the bundle
+    assert structured.s1(VIEW, CFG)["trace"]["bundle_reads"] == []
 
 
 def test_unfaithful_decomposition_falls_back_to_the_whole_claim(monkeypatch):

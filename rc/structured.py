@@ -20,12 +20,14 @@ from rc.llm import chat_json
 
 MAX_SUBCLAIMS = 6
 TIER_WEIGHT = {1: 1.0, 2: 0.8, 3: 0.4, 4: 0.2}
-THETA = 0.5         # evidence mass a side needs before it can win or conflict; tuned on dev in plan Task 15
-S2_THRESHOLD = 0.3  # minimum winning margin S - R, below which S2 abstains (NEE); tuned on dev in plan Task 15
+THETA = 0.5         # evidence mass a side needs before it can win or conflict; frozen at freeze-v2 (dev_v2 grid)
+S2_THRESHOLD = 0.3  # minimum winning margin S - R, below which S2 abstains (NEE); frozen at freeze-v2 (dev_v2 grid)
 NLI_DECOMP = 0.5    # minimum entailment probability for a faithful / complete decomposition; checked in plan Task 15
+# freeze-v2: the whole-bundle read is off. On dev_v2 (100 claims) it lowered macro-F1 and NEE recall and raised the
+# false-verdict rate at every theta (docs/freeze_v2.md); it stays available as a rule for the write-up comparison.
 S1_RULES = dict(decomposition=True, decomp_check=True, applicability=True, quantity=True,
                 reliability=False, recency=False, theta=0.0, threshold=0.0,
-                tiebreak=False, nee_conf=True, bundle_read=True)
+                tiebreak=False, nee_conf=True, bundle_read=False)
 S2_RULES = dict(S1_RULES, reliability=True, recency=True, theta=THETA, threshold=S2_THRESHOLD, tiebreak=True)
 S2M3_RULES = dict(S2_RULES, tiebreak=False, nee_conf=False, bundle_read=False)
 ABLATIONS = {"decomposition": {"decomposition": False}, "decomp_check": {"decomp_check": False},
