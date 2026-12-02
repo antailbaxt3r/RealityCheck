@@ -27,6 +27,8 @@ def test_passages_come_only_from_citations_one_per_url():
 
 
 def test_date_formats():
+    from datetime import date
+    assert _date("785 days ago", today=date(2026, 12, 2)) == "2024-10-08"
     assert _date("April 30, 2025") == "2025-04-30"
     assert _date("updated in 2023") == "2023"
     assert _date("2 days ago") is None

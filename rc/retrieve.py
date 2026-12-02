@@ -7,7 +7,7 @@ to its answer: each citation's cited_text is a verbatim snippet of a page it sea
 written by the model. One passage per URL, with the page's domain as the source and its page age as the date.
 """
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
 MODEL = "claude-opus-5-5"
@@ -20,9 +20,15 @@ quantity). Prefer independent test labs, peer-reviewed studies, government and s
 news outlets; a maker's own page counts only as the maker's claim. Do not decide whether the claim is true."""
 
 
-def _date(page_age):
-    """'April 30, 2025' -> '2025-04-30'; anything else with a year -> 'YYYY'; else None."""
+AGO = {"day": 1, "week": 7, "month": 30, "year": 365}
+
+
+def _date(page_age, today=None):
+    """'785 days ago' -> ISO date; 'April 30, 2025' -> '2025-04-30'; anything else with a year -> 'YYYY'; else None."""
     s = (page_age or "").strip()
+    m = re.fullmatch(r"(\d+) (day|week|month|year)s? ago", s)
+    if m:
+        return ((today or date.today()) - timedelta(days=int(m.group(1)) * AGO[m.group(2)])).isoformat()
     for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%d %B %Y"):
         try:
             return datetime.strptime(s, fmt).date().isoformat()
@@ -37,8 +43,8 @@ def passages_from_content(blocks, limit=MAX_PASSAGES):
     ages = {}
     for b in blocks:
         if b.type == "web_search_tool_result" and isinstance(b.content, list):  # an error result is an object
-            for r in b.content:
-                ages[r.url] = getattr(r, "page_age", None)
+            for r in b.content:  # a URL can come back twice, the second time without its age
+                ages[r.url] = ages.get(r.url) or getattr(r, "page_age", None)
     snippets = {}
     for b in blocks:
         for c in (getattr(b, "citations", None) or []) if b.type == "text" else []:
@@ -64,7 +70,9 @@ def retrieve(claim, max_searches=5, client=None):
     for _ in range(4):  # a long search turn can pause; resend it and the server continues
         resp = client.messages.create(
             model=MODEL, max_tokens=16000, system=SYSTEM, messages=messages,
-            tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": max_searches}],
+            # the basic search tool on purpose: with web_search_20260209 the searches run inside code execution and the
+            # answer comes back without citations, so there would be no verbatim snippets to build passages from
+            tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": max_searches}],
             output_config={"effort": "medium"},
         )
         content += resp.content
